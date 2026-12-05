@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en-GB">
-{% assign restaurant = site.data.locations | where: 'id', page.location_id | first %}
+{% assign restaurant = nil %}
+{% if page.location_id %}
+  {% assign restaurant = site.data.locations | where: 'id', page.location_id | first %}
+{% endif %}
 {% assign venues = site.data.locations | sort: 'preview_order' %}
 {% assign social_image = page.image %}
 {% assign menu_href = '/newsite/#restaurants' | relative_url %}

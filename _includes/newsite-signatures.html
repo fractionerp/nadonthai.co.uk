@@ -15,7 +15,7 @@
       {% endif %}
       <li class="signature-card">
         {% if signature.photo %}
-          <img class="signature-photo" src="{{ signature.photo | relative_url }}" alt="{{ name }}" width="640" height="640" loading="lazy" decoding="async">
+          <img class="signature-photo" src="{{ signature.photo | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" alt="{{ name }}" width="640" height="640" loading="lazy" decoding="async">
         {% else %}
           <div class="signature-photo signature-placeholder" role="img" aria-label="Photo pending for {{ name }}"></div>
         {% endif %}

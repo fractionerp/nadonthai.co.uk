@@ -9,6 +9,9 @@ const home = read('newsite/index.html');
 const assetVersion = home.match(/\/assets\/newsite\/style\.css\?v=(\d{14})"/)?.[1];
 assert.ok(assetVersion, 'Preview stylesheet is versioned to avoid stale styles');
 assert.match(home, /<link rel="preload" as="image" type="image\/webp"/);
+assert.match(home, /<meta property="og:image" content="[^"]+\/assets\/newsite\/home-hero\.webp"/);
+assert.match(home, /<dialog id="book-picker"/);
+assert.match(home, /<dialog id="menus-picker"/);
 for (const image of ['home-hero.webp', 'home-hero-mobile.webp']) {
   assert.ok(fs.statSync(path.join(root, 'assets/newsite', image)).size < 200_000);
 }
@@ -30,7 +33,7 @@ assert.match(home, /Pad Thai<\/h3><span>From £15\.00/);
 assert.match(home, /Red curry<\/h3><span>From £14\.50/);
 assert.match(home, /Weeping tiger<\/h3><span>£21\.00/);
 for (const photo of ['pad-thai.webp', 'red-curry.webp', 'weeping-tiger.webp']) {
-  assert.ok(home.includes(`/assets/newsite/${photo}"`));
+  assert.ok(home.includes(`/assets/newsite/${photo}?v=${assetVersion}"`));
   assert.ok(fs.statSync(path.join(root, 'assets/newsite', photo)).size < 100_000);
 }
 const menus = {};
