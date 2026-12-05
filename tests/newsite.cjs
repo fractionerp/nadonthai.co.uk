@@ -14,6 +14,12 @@ for (const image of ['home-hero.webp', 'home-hero-mobile.webp']) {
 }
 assert.doesNotMatch(home, /Preview heading font/);
 assert.doesNotMatch(home, /class="google-review-link"/, 'Reviews live on the branch pages');
+const festiveBanner = home.match(/<section class="festive-banner"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+const christmasPdf = /\/assets\/menus\/christmas-menu\.pdf[^"]*"/;
+if (festiveBanner) {
+  assert.equal((festiveBanner.match(/<a /g) || []).length, 1, 'There is one shared Christmas menu link');
+  assert.match(festiveBanner, christmasPdf);
+}
 const signatureLinks = [...home.matchAll(/href="[^"]*\/newsite\/newcastle\/#(evening-[^"]+)"[^>]*>See the menu/g)].map(([, id]) => id);
 assert.deepEqual(signatureLinks, [
   'evening-noodles-and-fried-rice-pad-thai-noodles',
@@ -53,6 +59,7 @@ for (const location of ['newcastle', 'durham', 'morpeth']) {
       .map(([, service, markup]) => [service, markup])
   );
   assert.deepEqual(Object.keys(menus[location]), ['evening', 'lunch', 'takeaway', 'happy-hour', 'childrens', 'dessert', 'christmas']);
+  assert.match(menus[location].christmas, christmasPdf);
 }
 const newcastle = read('newsite/newcastle/index.html');
 for (const id of signatureLinks) assert.ok(newcastle.includes(`id="${id}"`), 'Signature points to a real dish');

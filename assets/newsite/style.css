@@ -147,8 +147,7 @@ address { font-style: normal; }
 .festive-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-8); padding-block: var(--space-6); }
 .festive-inner h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
 .festive-inner p { max-width: 62ch; margin-top: var(--space-2); font-size: 1rem; }
-.festive-links { margin: 0; padding: 0; list-style: none; font-size: 1rem; }
-.festive-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.festive-menu-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-4); color: var(--bronze); font-size: 1rem; }
 .location-hero .hero-copy { padding-block: clamp(var(--space-8), 5vw, var(--space-16)); }
 .location-hero h1 { max-width: 19ch; font-size: clamp(2.1rem, 3.65vw, 3.5rem); line-height: 1.06; }

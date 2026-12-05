@@ -32,17 +32,14 @@ sitemap: false
   {% include newsite-signatures.html %}
 
   {% if festive.enabled and today >= festive.menu_from and today <= festive.menu_until %}
+  {% assign christmas_menu = venues.first.menus | where: 'name', 'Christmas Menu' | first %}
   <section class="festive-banner" aria-labelledby="festive-title" data-visible-until="{{ festive.menu_until }}">
     <div class="wrap festive-inner">
       <div>
         <h2 id="festive-title">Book Christmas at Nadon Thai</h2>
         <p>Newcastle and Durham closed 25 December, 26 December and 1 January. Morpeth closed 25 December and at lunch on 26 December and 1 January.</p>
       </div>
-      <ul class="festive-links" aria-label="Christmas menus">
-        {% for venue in venues %}
-          <li><a href="{{ '/newsite/' | append: venue.id | append: '/#menu-christmas' | relative_url }}">{{ venue.name }} Christmas menu</a></li>
-        {% endfor %}
-      </ul>
+      <a class="festive-menu-link" href="{{ christmas_menu.file | prepend: '/' | relative_url }}">View Christmas menu (PDF)</a>
     </div>
   </section>
   {% endif %}
