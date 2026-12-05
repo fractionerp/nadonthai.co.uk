@@ -146,7 +146,6 @@ address { font-style: normal; }
 .festive-banner { background: var(--leaf); color: var(--paper); }
 .festive-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-8); padding-block: var(--space-6); }
 .festive-inner h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
-.festive-inner p { max-width: 62ch; margin-top: var(--space-2); font-size: 1rem; }
 .festive-menu-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-4); color: var(--bronze); font-size: 1rem; }
 .location-hero .hero-copy { padding-block: clamp(var(--space-8), 5vw, var(--space-16)); }
