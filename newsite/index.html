@@ -48,13 +48,18 @@ sitemap: false
       {% for venue in venues %}
         {% assign venue_url = '/newsite/' | append: venue.id | append: '/' %}
         {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
+        {% assign map_query = venue.address.street | append: ', ' | append: venue.address.city | append: ' ' | append: venue.address.postcode | url_encode %}
         <article class="restaurant-card">
           <a href="{{ venue_url | relative_url }}" tabindex="-1" aria-hidden="true">
             <img src="{{ '/assets/img/medium/' | append: venue.image_file | relative_url }}" width="768" height="509" loading="lazy" alt="">
           </a>
           <div class="card-copy">
             <h3><a href="{{ venue_url | relative_url }}">{{ venue.name }}</a></h3>
-            <address>{{ venue.address.street }}, {{ venue.name }}, {{ venue.address.postcode }}</address>
+            <address>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query }}&amp;query_place_id={{ venue.place_id }}">
+                {{ venue.address.street }}, {{ venue.name }}, {{ venue.address.postcode }}<span class="sr-only"> on Google Maps</span>
+              </a>
+            </address>
             <p><a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a></p>
             {% include newsite-hours.html venue=venue %}
             <div class="actions">

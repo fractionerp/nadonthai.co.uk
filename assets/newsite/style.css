@@ -176,6 +176,7 @@ address { font-style: normal; }
 .card-copy h3 a:hover { text-decoration: underline; }
 .card-copy p { margin-top: var(--space-2); color: var(--muted); font-size: 1rem; }
 .card-copy address { margin-top: var(--space-2); font-size: 1rem; }
+.card-copy address a { color: var(--bronze); }
 .card-copy .hours { margin-top: var(--space-3); font-size: .9375rem; }
 .card-copy .actions { margin-top: var(--space-3); }
 .card-copy .button { padding-inline: var(--space-3); }
@@ -468,6 +469,7 @@ address { font-style: normal; }
   }
   .signature-card { scroll-snap-align: start; }
   .restaurant-grid { gap: var(--space-6); }
+  .card-copy address a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-inner { display: grid; gap: var(--space-2); }
   .site-footer nav { gap: var(--space-4); }
   .visit-grid { gap: var(--space-4); }
