@@ -1,6 +1,7 @@
 {% assign venues = site.data.locations | sort: 'preview_order' %}
 {% unless include.city_page %}
-  {% assign actions = 'book,menus,takeaway-lunchboxes' | split: ',' %}
+  {% assign actions = 'book,menus' | split: ',' %}
+  {% if page.url == '/' %}{% assign actions = 'book,menus,takeaway-lunchboxes' | split: ',' %}{% endif %}
   {% for action in actions %}
     {% case action %}
       {% when 'book' %}{% assign title = 'Book a table' %}
@@ -14,7 +15,7 @@
       </div>
       <ul>
         {% for venue in venues %}
-          <li><a href="{{ '/newsite/' | append: venue.id | append: '/#' | append: action | relative_url }}"><strong>{{ venue.name }}</strong><span>{{ title }} <span aria-hidden="true">→</span></span></a></li>
+          <li><a href="{{ '/' | append: venue.slug | append: '/#' | append: action | relative_url }}"><strong>{{ venue.name }}</strong><span>{{ title }} <span aria-hidden="true">→</span></span></a></li>
         {% endfor %}
       </ul>
     </dialog>
@@ -30,7 +31,7 @@
       {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
       <li{% unless delivery %} class="collection-choice"{% endunless %}>
         {% if delivery %}
-          <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span aria-hidden="true">↗</span></span></a>
+          <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span class="link-arrow" aria-hidden="true"></span></span></a>
         {% else %}
           <a href="tel:{{ venue.phone_link }}"><strong>{{ venue.name }}</strong><span>Call to order for collection</span></a>
         {% endif %}

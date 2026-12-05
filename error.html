@@ -1,23 +1,14 @@
 ---
-layout: default
+layout: page
 title: Error
 description: "Page not found"
 noindex: true
 sitemap: false
 ---
 
-<main id="main">
-  <section class="breadcrumbs">
-    <div class="container">
-      <h2>Error</h2>
-    </div>
-  </section>
-
-  <section class="inner-page">
-    <div class="container text-center">
-      <h4>Looks like we took a wrong turn here. <br><br>Please go to another page</h4>
-    </div>
-  </section>
-
-  {% include gallery.html %}
-</main>
+<p>Something went wrong.</p>
+<div class="actions">
+  <a class="button primary" href="{{ '/' | relative_url }}">Return home</a>
+  <a class="text-link" href="{{ '/menu/' | relative_url }}">View menus</a>
+  <a class="text-link" href="{{ '/book-a-table/' | relative_url }}">Book a table</a>
+</div>

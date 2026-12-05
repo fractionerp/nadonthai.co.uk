@@ -1,0 +1,17 @@
+{% assign venues = site.data.locations | sort: 'preview_order' %}
+<div class="restaurant-grid">
+  {% for venue in venues %}
+    {% assign venue_url = '/' | append: venue.slug | append: '/' %}
+    <article class="restaurant-card">
+      <div class="card-copy">
+        <h2><a href="{{ venue_url | relative_url }}">{{ venue.name }}</a></h2>
+        <address>{{ venue.address.street }}<br>{{ venue.address.city }}, {{ venue.address.postcode }}</address>
+        {% if include.action == 'book' %}
+          <a class="button primary" href="{{ '/' | append: venue.booking_slug | append: '/' | relative_url }}">Book a table</a>
+        {% else %}
+          <a class="button primary" href="{{ venue_url | append: '#menus' | relative_url }}">View menus</a>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

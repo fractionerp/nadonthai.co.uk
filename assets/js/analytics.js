@@ -11,6 +11,7 @@
   const status = document.getElementById('analytics-consent-status');
   let loaded = false;
   let analyticsAllowed = false;
+  let bookingPageTracked = false;
   let previousFocus;
 
   if (!measurementId || !banner) return;
@@ -91,14 +92,29 @@
     return baseurl && pathname.startsWith(baseurl + '/') ? pathname.slice(baseurl.length) : pathname;
   }
 
+  function bookingVenue(url) {
+    const path = sitePath(url.pathname);
+    const bookingPage = path.match(/^\/book-a-table-(newcastle|durham|morpeth)\/?$/);
+    if (bookingPage) return bookingPage[1];
+    if (url.hash === '#book') return path.match(/^\/nadon-thai-(newcastle|durham|morpeth)\/?$/)?.[1];
+  }
+
+  function trackBookingForm() {
+    const venue = bookingVenue(location);
+    if (!analyticsAllowed || !venue || bookingPageTracked) return;
+    bookingPageTracked = true;
+    window.gtag('event', 'booking_page_view', { site: venue });
+  }
+
   function trackBookingPage() {
     const pathname = sitePath(location.pathname);
-    const booking = pathname.match(/^\/book-a-table-(newcastle|durham|morpeth)\/?$/);
-    if (booking) window.gtag('event', 'booking_page_view', { site: booking[1] });
+    trackBookingForm();
     if (/^\/success-morpeth\/?$/.test(pathname)) {
       window.gtag('event', 'booking_request_sent', { site: 'morpeth' });
     }
   }
+
+  window.addEventListener('hashchange', trackBookingForm);
 
   function sendBookingClick(parameters) {
     window.gtag('event', 'book_click', parameters);
@@ -126,15 +142,15 @@
     if (!link) return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
-    const booking = sitePath(url.pathname).match(/^\/book-a-table-(newcastle|durham|morpeth)\//);
+    const booking = bookingVenue(url);
     if (!booking) return;
     const buttonClass = Array.from(link.classList).find(function (name) {
       return name.startsWith('btn') || name === 'book-a-table-btn' || name === 'mobile-book-btn';
     });
-    const linkLocation = link.closest('header, #header') ? 'header' :
-      link.closest('#hero') ? 'hero' : buttonClass || 'site_page';
+    const linkLocation = link.closest('header') ? 'header' :
+      link.closest('.hero, #hero') ? 'hero' : buttonClass || 'site_page';
     const parameters = {
-      site: booking[1],
+      site: booking,
       link_location: linkLocation,
       page_path: location.pathname
     };

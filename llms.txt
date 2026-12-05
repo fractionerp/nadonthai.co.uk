@@ -5,67 +5,51 @@ sitemap: false
 ---
 # Nadon Thai Restaurants
 
-> {{ site.description }}
+> Family-run Thai restaurants serving lunch and dinner in Newcastle, Durham and Morpeth since 2010.
 
-Nadon Thai is a family-run group of three authentic Thai restaurants in North East England. The restaurants serve freshly prepared traditional Thai food for lunch and dinner, with dine-in, takeaway and collection options. Nadon Thai has operated since 2010.
+## Main pages
 
-Opening times are local UK time (Europe/London). Use the official location pages and linked menus for current details; prices, menu availability and holiday hours may change. Newcastle and Durham use resOS booking widgets. Morpeth uses a booking request form; submitting a request is not a confirmed reservation.
-
-## Primary pages
-
-- [Official website]({{ '/' | absolute_url }}): Overview of Nadon Thai, its restaurants, food and services.
-- [Menu]({{ '/menu/' | absolute_url }}): Food menu overview and links to current location-specific menus.
-- [Book a table]({{ '/book-a-table/' | absolute_url }}): Choose a restaurant and make a reservation.
-- [Gift vouchers]({{ '/gift-vouchers/' | absolute_url }}): Information about Nadon Thai gift vouchers.
-- [Gallery]({{ '/gallery/' | absolute_url }}): Photos of Nadon Thai food and restaurants.
-- [Special offers]({{ '/special-offers/' | absolute_url }}): Email signup for restaurant offers.
+- [Official website]({{ '/' | absolute_url }}): Restaurant information, signature dishes and current seasonal offers.
+- [Menus]({{ '/menu/' | absolute_url }}): Choose a restaurant to browse current menus and prices in HTML. PDFs are also available.
+- [Book a table]({{ '/book-a-table/' | absolute_url }}): Choose a restaurant to reserve or request a table.
+- [Gift vouchers]({{ '/gift-vouchers/' | absolute_url }}): Purchase a gift voucher for any of the three restaurants.
+- [Gallery]({{ '/gallery/' | absolute_url }}): Photos of the food and restaurants.
+- [Special offers]({{ '/special-offers/' | absolute_url }}): Subscribe to receive offers by email.
 
 ## Restaurant locations
 
-{% for location in site.data.locations %}
+All times are local UK time (Europe/London). Each restaurant serves lunch daily from 12:00 to 14:30. Dinner is 17:00 to 21:30 Sunday to Thursday and 17:00 to 22:00 Friday and Saturday. Check the location pages for seasonal hours.
+{% assign venues = site.data.locations | sort: 'preview_order' -%}
+{% assign today = site.time | date: '%Y-%m-%d' -%}
+{% for location in venues %}
+{% assign branch_url = '/' | append: location.slug | append: '/' | absolute_url -%}
+{% assign delivery = location.delivery_links | where: 'name', 'Just Eat' | first -%}
+{% assign festive_hours = site.data.festive.city -%}
+{% if location.id == 'morpeth' %}{% assign festive_hours = site.data.festive.morpeth %}{% endif -%}
+{% assign festive_end = festive_hours | last -%}
 ### Nadon Thai {{ location.name }}
 
-{{ location.description }}
-
-- Address: {{ location.address.street }}, {{ location.address.city }}, {{ location.address.region }}, {{ location.address.postcode }}, United Kingdom
+- Address: {{ location.address.street }}, {{ location.address.city }}, {{ location.address.postcode }}, United Kingdom
 - Telephone: {{ location.phone }}
 - Email: {{ location.email }}
-- Lunch: {{ location.hours.lunch }}
-- Dinner: {{ location.hours.dinner }}
-- Weekend: {{ location.hours.weekend_note }}
-- [Location details]({{ '/' | append: location.slug | append: '/' | absolute_url }})
-- [Book {{ location.name }}]({{ '/' | append: location.booking_slug | append: '/' | absolute_url }}): {% if location.id == 'morpeth' %}Submit a booking request and wait for restaurant confirmation.{% else %}Reserve through this restaurant's resOS widget.{% endif %}
-- [Google Maps location](https://www.google.com/maps/place/?q=place_id:{{ location.place_id }}): Map listing for this branch.
-{% assign preferred_delivery = location.delivery_links | where: 'preferred', true | first %}
-{% if preferred_delivery %}
-- [Order {{ location.name }} delivery on {{ preferred_delivery.name }}]({{ preferred_delivery.url }}): Preferred delivery partner for this restaurant.
+- [Restaurant and opening hours]({{ branch_url }}#visit)
+- [Google Maps](https://www.google.com/maps/place/?q=place_id:{{ location.place_id }})
+- [Menus with prices]({{ branch_url }}#menus)
+- [Takeaway lunchboxes]({{ branch_url }}#takeaway-lunchboxes): Daily from 12:00 to 14:30, with collection prices from £8.50.
+- [Book {{ location.name }}]({{ branch_url }}#book): {% if location.booking_url %}Reserve through this restaurant’s resOS widget.{% else %}Submit a booking request and wait for confirmation.{% endif %}
+{% if delivery -%}
+- [Order delivery on Just Eat]({{ delivery.url }}): Takeaway and lunchboxes. Call {{ location.phone }} to order for collection.
+{% else -%}
+- Takeaway is collection only. Call {{ location.phone }} to order.
+{% endif -%}
+{% if today <= festive_end.date -%}
+- Festive hours:
+{% for day in festive_hours -%}
+  - {{ day.date }}: {% if day.lunch %}Lunch 12:00 to 14:30 and dinner {{ day.opens }} to {{ day.closes }}.{% elsif day.opens %}Lunch closed. Dinner {{ day.opens }} to {{ day.closes }}.{% else %}Closed.{% endif %}
+{% endfor -%}
 {% endif %}
-{% for menu in location.menus %}
-- [{{ location.name }} {{ menu.name }}]({{ menu.file | absolute_url }}): {% if menu.seasonal %}Seasonal menu; check the document for its availability dates.{% else %}Restaurant menu or food information.{% endif %}
 {% endfor %}
+## Seasonal menus and allergies
 
-{% endfor %}
-## Food and services
-
-- Cuisine: authentic Thai food prepared from fresh ingredients and traditional recipes.
-- Dining: lunch and dinner at Morpeth, Newcastle and Durham.
-- Takeaway: takeaway and collection are available; ordering providers vary by location.
-- Menus: evening, lunch, happy hour, takeaway, lunchbox, children's, dessert, and allergen information are available on the website. Menu availability and prices may vary by restaurant.
-- Reservations: use the location-specific booking links above. Contact the restaurant directly for booking questions.
-- Gift vouchers: available online and redeemable at all Nadon Thai locations.
-
-## Official contact and social profiles
-
-- General email: {{ site.email }}
-- Facebook: {{ site.social.facebook }}
-- Instagram: {{ site.social.instagram }}
-
-For the latest availability, menu pricing, opening-hour exceptions and booking confirmation, use the official pages above or contact the relevant restaurant directly.
-
-## Optional
-
-- [Sitemap]({{ '/sitemap.xml' | absolute_url }}): Complete list of indexable website pages.
-- [Privacy policy]({{ '/privacy-policy/' | absolute_url }}): Personal information, analytics consent and cookies.
-- [Sustainability]({{ '/sustainability/' | absolute_url }}): Environmental commitments.
-- [Charities and donations]({{ '/charity/' | absolute_url }}): Community and charity support.
-- [Join our team]({{ '/join-our-team/' | absolute_url }}): Recruitment contact details.
+- [Shared Christmas menu (PDF)]({{ '/assets/menus/christmas-menu.pdf' | absolute_url }}): The same menu is used at all three restaurants.
+- [Allergy information (PDF)]({{ '/assets/menus/menu-allergies.pdf' | absolute_url }}): Speak to the restaurant team about allergies and dietary needs before ordering. Nadon Thai uses peanuts and cashews in its kitchens.

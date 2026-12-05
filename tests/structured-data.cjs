@@ -29,38 +29,11 @@ assert.equal(organization[0].subOrganization.length, 3);
 const base = organization[0].url;
 const branchIds = new Set();
 let restaurantCount = 0;
-const previewOrganization = typed(path.join(root, 'newsite/index.html'), 'Organization')[0];
-const previewBranchIds = new Set();
-
 for (const filename of files(root)) {
   const entities = typed(filename, 'Restaurant');
   const relative = path.relative(root, filename).replaceAll(path.sep, '/');
   const branch = relative.match(/^nadon-thai-(morpeth|newcastle|durham)\/index.html$/);
-  const preview = relative.match(/^newsite\/(morpeth|newcastle|durham)\/index.html$/);
-  assert.equal(entities.length, branch || preview ? 1 : 0, 'Unexpected Restaurant count on ' + relative);
-  if (preview) {
-    const [restaurant] = entities;
-    const url = base + 'newsite/' + preview[1] + '/';
-    assert.equal(restaurant['@id'], url + '#restaurant');
-    assert.equal(restaurant.parentOrganization['@id'], previewOrganization['@id']);
-    assert.equal(restaurant.menu, url + '#menus');
-    assert.equal(restaurant.acceptsReservations, url + '#book');
-    assert.match(restaurant.telephone, /^\+44\d{10}$/);
-    assert.equal(restaurant.address.addressCountry, 'GB');
-    assert.equal(restaurant.servesCuisine, 'Thai');
-    assert.equal(typeof restaurant.geo.latitude, 'number');
-    assert.deepEqual(restaurant.openingHoursSpecification.map(hours => [hours.opens, hours.closes]), [
-      ['12:00', '14:30'], ['17:00', '21:30'], ['17:00', '22:00']
-    ]);
-    assert.ok(!('aggregateRating' in restaurant));
-    if (restaurant.specialOpeningHoursSpecification) {
-      assert.deepEqual(restaurant.specialOpeningHoursSpecification.map(day => [day.opens, day.closes]),
-        preview[1] === 'morpeth'
-          ? [['00:00', '00:00'], ['17:00', '22:00'], ['12:00', '14:30'], ['17:00', '01:00'], ['17:00', '22:00']]
-          : [['00:00', '00:00'], ['00:00', '00:00'], ['12:00', '14:30'], ['17:00', '00:00'], ['00:00', '00:00']]);
-    }
-    previewBranchIds.add(restaurant['@id']);
-  }
+  assert.equal(entities.length, branch ? 1 : 0, 'Unexpected Restaurant count on ' + relative);
   if (!branch) continue;
   restaurantCount += entities.length;
   const site = branch[1];
@@ -70,7 +43,14 @@ for (const filename of files(root)) {
   assert.equal(restaurant['@id'], url + '#restaurant');
   branchIds.add(restaurant['@id']);
   assert.equal(restaurant.parentOrganization['@id'], organization[0]['@id']);
-  assert.equal(restaurant.acceptsReservations, true);
+  assert.equal(restaurant.acceptsReservations, url + '#book');
+  assert.ok(!('aggregateRating' in restaurant));
+  if (restaurant.specialOpeningHoursSpecification) {
+    assert.deepEqual(restaurant.specialOpeningHoursSpecification.map(day => [day.opens, day.closes]),
+      site === 'morpeth'
+        ? [['00:00', '00:00'], ['17:00', '22:00'], ['12:00', '14:30'], ['17:00', '01:00'], ['17:00', '22:00']]
+        : [['00:00', '00:00'], ['00:00', '00:00'], ['12:00', '14:30'], ['17:00', '00:00'], ['00:00', '00:00']]);
+  }
   assert.equal(restaurant.address['@type'], 'PostalAddress');
   assert(!Array.isArray(restaurant.address));
   for (const key of ['streetAddress', 'addressLocality', 'addressRegion', 'postalCode', 'addressCountry']) assert(restaurant.address[key]);
@@ -79,7 +59,7 @@ for (const filename of files(root)) {
   assert.equal(typeof restaurant.geo.latitude, 'number');
   assert.equal(typeof restaurant.geo.longitude, 'number');
   assert.match(restaurant.hasMap, /^https:\/\/www.google.com\/maps\/place\/\?q=place_id:ChIJ/);
-  assert.equal(restaurant.menu, base + 'menu/');
+  assert.equal(restaurant.menu, url + '#menus');
   assert.equal(restaurant.openingHoursSpecification.length, 3);
   const lunch = restaurant.openingHoursSpecification[0];
   assert.equal(lunch.opens, '12:00');
@@ -90,7 +70,7 @@ for (const filename of files(root)) {
     assert.equal(dinner[0].closes, ['Friday', 'Saturday'].includes(day) ? '22:00' : '21:30');
   }
   const reservation = restaurant.potentialAction.find(action => action['@type'] === 'ReserveAction');
-  assert.equal(reservation.target.urlTemplate, base + 'book-a-table-' + site + '/');
+  assert.equal(reservation.target.urlTemplate, url + '#book');
   const order = restaurant.potentialAction.filter(action => action['@type'] === 'OrderAction');
   assert.equal(order.length, site === 'morpeth' ? 0 : 1);
   if (order.length) assert.match(order[0].target.urlTemplate, new RegExp('^https://www\\.just-eat\\.co\\.uk/.*' + site));
@@ -103,8 +83,6 @@ for (const filename of files(root)) {
 }
 assert.equal(restaurantCount, 3);
 assert.deepEqual(new Set(organization[0].subOrganization.map(branch => branch['@id'])), branchIds);
-assert.equal(previewBranchIds.size, 3);
-assert.deepEqual(new Set(previewOrganization.subOrganization.map(branch => branch['@id'])), previewBranchIds);
 const alias = fs.readFileSync(path.join(root, 'menus/index.html'), 'utf8');
 assert(alias.includes('http-equiv="refresh"'));
 assert(alias.includes('href="' + base + 'menu/"'));

@@ -5,9 +5,9 @@ const path = require('node:path');
 
 const root = path.resolve(process.argv[2] || '_site');
 const read = filename => fs.readFileSync(path.join(root, filename), 'utf8');
-const home = read('newsite/index.html');
+const home = read('index.html');
 const assetVersion = home.match(/\/assets\/newsite\/style\.css\?v=(\d{14})"/)?.[1];
-assert.ok(assetVersion, 'Preview stylesheet is versioned to avoid stale styles');
+assert.ok(assetVersion, 'Site stylesheet is versioned to avoid stale styles');
 assert.match(home, /<link rel="preload" as="image" type="image\/webp"/);
 assert.match(home, /<meta property="og:image" content="[^"]+\/assets\/newsite\/home-hero\.webp"/);
 assert.match(home, /<dialog id="book-picker"/);
@@ -25,7 +25,7 @@ if (festiveBanner) {
   assert.equal((festiveBanner.match(/<a /g) || []).length, 1, 'There is one shared Christmas menu link');
   assert.match(festiveBanner, christmasPdf);
 }
-const signatureLinks = [...home.matchAll(/href="[^"]*\/newsite\/newcastle\/#(evening-[^"]+)"[^>]*>See the menu/g)].map(([, id]) => id);
+const signatureLinks = [...home.matchAll(/href="[^"]*\/nadon-thai-newcastle\/#(evening-[^"]+)"[^>]*>See the menu/g)].map(([, id]) => id);
 assert.deepEqual(signatureLinks, [
   'evening-noodles-and-fried-rice-pad-thai-noodles',
   'evening-curries-red-curry',
@@ -41,12 +41,12 @@ for (const photo of ['pad-thai.webp', 'red-curry.webp', 'weeping-tiger.webp']) {
 const menus = {};
 
 for (const location of ['newcastle', 'durham', 'morpeth']) {
-  assert.match(home, new RegExp('/newsite/' + location + '/#menus'));
-  assert.match(home, new RegExp('/newsite/' + location + '/#book'));
-  assert.match(home, new RegExp('/newsite/' + location + '/#takeaway-lunchboxes'));
-  const page = read('newsite/' + location + '/index.html');
+  assert.match(home, new RegExp('/nadon-thai-' + location + '/#menus'));
+  assert.match(home, new RegExp('/nadon-thai-' + location + '/#book'));
+  assert.match(home, new RegExp('/nadon-thai-' + location + '/#takeaway-lunchboxes'));
+  const page = read('nadon-thai-' + location + '/index.html');
   assert.ok(page.includes(`/assets/newsite/menu-browser.js?v=${assetVersion}"`), 'Menu script uses the same asset version');
-  assert.match(page, /<meta name="robots" content="noindex, follow">/);
+  assert.doesNotMatch(page, /<meta name="robots" content="noindex/);
   assert.match(page, new RegExp('<h1>Thai restaurant in ' + location, 'i'));
   assert.match(page, /<link rel="canonical"/);
   assert.match(page, /<meta property="og:image"/);
@@ -82,7 +82,7 @@ for (const location of ['newcastle', 'durham', 'morpeth']) {
     assert.match(lunchboxes, /href="tel:\d+">Call to collect/);
   }
 }
-const newcastle = read('newsite/newcastle/index.html');
+const newcastle = read('nadon-thai-newcastle/index.html');
 for (const id of signatureLinks) assert.ok(newcastle.includes(`id="${id}"`), 'Signature points to a real dish');
 
 for (const service of Object.keys(menus.newcastle)) {
@@ -106,4 +106,32 @@ assert.doesNotMatch(menus.newcastle.takeaway, /Spare ribs in red wine sauce/);
 assert.doesNotMatch(read('sitemap.xml'), /\/newsite\//);
 assert.ok(!fs.existsSync(path.join(root, '_brand')));
 
-console.log('Newsite links, menu prices, location variants and indexing checks passed.');
+const sitemap = read('sitemap.xml');
+const canonicalRoot = home.match(/<link rel="canonical" href="([^"]+)"/)[1];
+for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  const relative = url.slice(canonicalRoot.length);
+  const html = read(relative + 'index.html');
+  assert.match(html, /class="site-header"/, relative);
+  assert.match(html, /class="site-footer"/, relative);
+  assert.match(html, /name="description" content="[^"]+"/, relative);
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'), relative);
+  assert.doesNotMatch(html, /noindex|Liquid error/, relative);
+}
+for (const [source, destination] of [
+  ['newsite/index.html', ''], ['menu.html', 'menu/'], ['menus/index.html', 'menu/'],
+  ...['newcastle', 'durham', 'morpeth'].flatMap(branch => [
+    ['newsite/' + branch + '/index.html', 'nadon-thai-' + branch + '/'],
+    ['newsite/' + branch + '.html', 'nadon-thai-' + branch + '/'],
+    ['nadon-thai-' + branch + '.html', 'nadon-thai-' + branch + '/'],
+    ['location-' + branch + '/index.html', 'nadon-thai-' + branch + '/'],
+    ['book-a-table-' + branch + '.html', 'book-a-table-' + branch + '/']
+  ])
+]) {
+  const html = read(source);
+  assert.match(html, /http-equiv="refresh"/, source);
+  assert.ok(html.includes('rel="canonical" href="' + canonicalRoot + destination + '"'), source);
+  assert.match(html, /content="noindex, follow"/, source);
+}
+assert.match(read('llms.txt'), /Collection prices from £8\.50/i);
+assert.match(read('llms.txt'), /12A Newgate Street, Morpeth, NE61 1BA/);
+console.log('Menus, redesigned public pages, canonical URLs, aliases and llms.txt passed.');

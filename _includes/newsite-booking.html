@@ -1,0 +1,27 @@
+{% assign venue = include.venue %}
+{% assign booking_page = site.pages | where: 'location_id', venue.id | where_exp: 'item', 'item.formspree_id' | first %}
+  <section class="booking-section" id="book" aria-labelledby="book-title">
+    <div class="wrap booking-inner">
+      <div>
+        {% if include.standalone %}
+          <h1 id="book-title">Book a table in {{ venue.name }}</h1>
+          <p><a href="{{ '/book-a-table/' | relative_url }}">Change restaurant</a></p>
+        {% else %}
+          <h2 id="book-title">Book a table</h2>
+        {% endif %}
+        {% if venue.booking_url %}
+          <p><a href="{{ venue.booking_url }}">Open booking form in its own page</a></p>
+        {% else %}
+          <p>Request a booking and we’ll reply to confirm. For a table today, call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a>.</p>
+        {% endif %}
+      </div>
+      {% if venue.booking_url %}
+        <iframe class="booking-frame" src="{{ venue.booking_url | replace: '/booking', '/widget/booking' }}?lang=en&amp;consent_analytics=false&amp;consent_ads=false" title="Book a table at Nadon Thai {{ venue.name }} with resOS" loading="lazy" allow="payment"></iframe>
+      {% else %}
+        {% assign location = venue %}
+        <div class="booking-request">
+          {% include booking-request.html endpoint=booking_page.formspree_id %}
+        </div>
+      {% endif %}
+    </div>
+  </section>

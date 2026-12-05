@@ -1,304 +1,108 @@
 ---
-layout: default
-title: null
-description: "Authentic Thai restaurants in Morpeth, Newcastle and Durham. Family-run since 2010 — fresh ingredients, traditional recipes and a warm welcome. Book your table today."
-keywords: "thai restaurant, thai food, nadon thai, morpeth, newcastle, durham, north east, authentic thai, book a table, thai takeaway"
-has_back_to_top: true
-has_special_offers_form: true
-last_modified_at: 2026-11-09
+layout: newsite
+title: "Nadon Thai | Thai Restaurants in Newcastle, Durham and Morpeth"
+description: Family-run Thai restaurants in Newcastle, Durham and Morpeth. Browse local menus, book a table or order your favourite Thai dishes for delivery or collection.
+image: /assets/newsite/home-hero.webp
+permalink: /
 ---
-
-<section class="christmas-banner" aria-labelledby="christmas-banner-title">
-  <div class="container christmas-banner__content">
-    <div>
-      <h2 id="christmas-banner-title">Christmas Menu now available</h2>
-      <p>Celebrate with us in Morpeth, Newcastle and Durham.</p>
-    </div>
-    <a class="btn-gold" href="{{ site.baseurl }}/assets/menus/christmas-menu.pdf?v=20261125">View Christmas Menu (PDF)</a>
-  </div>
-</section>
-
-<!-- Hero Section -->
-<section id="hero" style="background-image: url('{{ '/assets/img/hero-bg.JPG' | relative_url }}')">
-  <div class="container text-center">
-    <h1><span>Nadon Thai</span></h1>
-    <h2>Authentic Thai Food. Fresh Ingredients. Family-Run Since 2010.</h2>
-    <p class="hero-subtext">Enjoy traditional Thai dishes prepared by experienced chefs, served in a warm and relaxed setting across our three North East locations.</p>
-    <div class="btns">
-      <a href="{{ '/book-a-table/' | relative_url }}" class="btn-book">Book a Table</a>
-      <a href="{{ '/menu/' | relative_url }}" class="btn-menu">View Menu</a>
-      <a href="#takeaway" class="btn-menu">Order Takeaway</a>
-    </div>
-  </div>
-</section>
-
+{% assign venues = site.data.locations | sort: 'preview_order' %}
+{% assign festive = site.data.festive %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
 <main id="main">
-  <!-- Lunchbox CTA Section -->
-  <section id="lunchbox" class="lunchbox-cta">
-    <div class="container" data-aos="fade-up">
-      <div class="row align-items-center">
-        <div class="col-lg-5">
-          <a href="{{ '/assets/menus/menu-lunchbox.jpg' | relative_url }}" target="_blank" class="lunchbox-cta-img">
-            <img src="{{ '/assets/menus/menu-lunchbox.jpg' | relative_url }}" alt="Nadon Thai lunchbox takeaway menu">
+  <section class="hero home-hero">
+    <picture class="hero-photo">
+      <source media="(max-width: 640px)" type="image/webp" srcset="{{ '/assets/newsite/home-hero-mobile.webp' | relative_url }}">
+      <source media="(max-width: 640px)" srcset="{{ '/assets/img/gallery/medium/gallery-7.jpg' | relative_url }}">
+      <source type="image/webp" srcset="{{ '/assets/newsite/home-hero.webp' | relative_url }}">
+      <img src="{{ '/assets/img/gallery/large/gallery-7.jpg' | relative_url }}" width="1200" height="795" fetchpriority="high" alt="Thai curry, noodles and stir-fry on a table at Nadon Thai">
+    </picture>
+    <div class="hero-copy">
+      <p class="eyebrow">Family-run since 2010</p>
+      <h1>Thai cooking.<br>A warm welcome.</h1>
+      <p class="lead">Traditional Thai cooking in Newcastle, Durham and Morpeth.</p>
+      <div class="actions">
+        <a class="button primary" href="#restaurants" data-picker="book-picker" aria-haspopup="dialog">Book a table</a>
+        <a class="button secondary" href="#restaurants" data-picker="order-picker" aria-haspopup="dialog">Order delivery</a>
+      </div>
+    </div>
+  </section>
+
+  {% if festive.enabled and today >= festive.menu_from and today <= festive.menu_until %}
+  {% assign christmas_menu = venues.first.menus | where: 'name', 'Christmas Menu' | first %}
+  <section class="festive-banner" aria-labelledby="festive-title" data-visible-until="{{ festive.menu_until }}">
+    <div class="wrap festive-inner">
+      <h2 id="festive-title">Book Christmas at Nadon Thai</h2>
+      <a class="festive-menu-link" href="{{ christmas_menu.file | prepend: '/' | relative_url }}">View Christmas menu (PDF)</a>
+    </div>
+  </section>
+  {% endif %}
+
+  {% include newsite-signatures.html %}
+
+  {% assign lunchboxes = site.data.newsite_menus.takeaway.sections | where: 'title', 'Lunchboxes' | first %}
+  <section class="wrap section" id="restaurants" aria-labelledby="restaurants-title">
+    <span id="locations"></span><span id="takeaway"></span>
+    <div class="section-intro"><h2 id="restaurants-title">Find your Nadon Thai</h2></div>
+    <div class="restaurant-grid">
+      {% for venue in venues %}
+        {% assign venue_url = '/' | append: venue.slug | append: '/' %}
+        {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
+        {% assign map_query = venue.address.street | append: ', ' | append: venue.address.city | append: ' ' | append: venue.address.postcode | url_encode %}
+        <article class="restaurant-card">
+          <a href="{{ venue_url | relative_url }}" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source type="image/webp" srcset="{{ '/assets/newsite/' | append: venue.id | append: '-card.webp' | relative_url }}">
+              <img src="{{ '/assets/img/medium/' | append: venue.image_file | relative_url }}" width="640" height="424" loading="lazy" alt="">
+            </picture>
           </a>
-        </div>
-        <div class="col-lg-7 pt-4 pt-lg-0">
-          <div class="section-title">
-            <h2>New Takeaway</h2>
-            <p>Lunchbox Meals for One</p>
-          </div>
-          <p class="lunchbox-cta-text">A new takeaway lunchbox offering made for one: fresh Thai favourites packed for a quick, satisfying meal at home, at work or on the go.</p>
-          <div class="lunchbox-cta-actions">
-            <a href="{{ '/assets/menus/menu-lunchbox.jpg' | relative_url }}" target="_blank" class="btn-gold">View Lunchbox Menu</a>
-            {% for location in site.data.locations %}
-            {% if location.id == 'newcastle' or location.id == 'durham' %}
-            {% assign just_eat = location.delivery_links | where: 'name', 'Just Eat' | first %}
-            <a href="{{ just_eat.url }}" target="_blank" rel="noopener" class="btn-outline-gold">Order on Just Eat – {{ location.name }}</a>
-            {% endif %}
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Intro Section -->
-  <section id="about" class="about" style="background-image: url('{{ '/assets/img/about-bg.jpg' | relative_url }}')">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 order-2 order-lg-1 content pt-4">
-          <h3>Welcome to Nadon Thai</h3>
-          <p>
-            At Nadon Thai, we bring authentic Thai flavours to the North East using fresh ingredients and traditional recipes.
-          </p>
-          <p>
-            As a family-run restaurant established in 2010, we've built a loyal local following by focusing on quality food, friendly service and a welcoming atmosphere.
-          </p>
-        </div>
-        <div class="col-lg-6 order-1 order-lg-2">
-          <div class="about-img">
-            <picture>
-              <source srcset="{{ '/assets/img/large/pad-se-ew.jpg' | relative_url }}" media="(min-width: 992px)">
-              <source srcset="{{ '/assets/img/medium/pad-se-ew.jpg' | relative_url }}" media="(min-width: 768px)">
-              <img src="{{ '/assets/img/small/pad-se-ew.jpg' | relative_url }}" alt="Authentic Thai dish">
-            </picture>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Locations Section -->
-  <section id="locations" class="locations section-bg">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title">
-        <h2>Discover</h2>
-        <p>Our Locations</p>
-      </div>
-
-      <div class="row">
-        {% for location in site.data.locations %}
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.index | times: 100 }}">
-          <div class="location-card">
-            <picture>
-              <source srcset="{{ '/assets/img/large/' | append: location.image_file | relative_url }}" media="(min-width: 992px)">
-              <source srcset="{{ '/assets/img/medium/' | append: location.image_file | relative_url }}" media="(min-width: 768px)">
-              <img src="{{ '/assets/img/small/' | append: location.image_file | relative_url }}" alt="Nadon Thai {{ location.name }}">
-            </picture>
-            <div class="location-card-body">
-              <h4>{{ location.name }}</h4>
-              <p>{% if location.id == 'morpeth' %}A cosy and welcoming setting, perfect for relaxed dining.{% elsif location.id == 'newcastle' %}Conveniently located for city dining, ideal for evenings out and group bookings.{% else %}A comfortable space to enjoy authentic Thai cuisine in the heart of the city.{% endif %}</p>
-              <div class="location-card-btns">
-                <a href="{{ '/book-a-table-' | append: location.id | append: '/' | relative_url }}" class="btn-gold">Book {{ location.name }}</a>
-                <a href="{{ '/' | append: location.slug | append: '/' | relative_url }}" class="btn-outline-gold">View Menu</a>
-              </div>
+          <div class="card-copy">
+            <h3><a href="{{ venue_url | relative_url }}">{{ venue.name }}</a></h3>
+            <address>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query }}&amp;query_place_id={{ venue.place_id }}">
+                {{ venue.address.street }}, {{ venue.name }}, {{ venue.address.postcode }}<span class="sr-only"> on Google Maps</span>
+              </a>
+            </address>
+            <p><a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a></p>
+            {% include newsite-hours.html venue=venue %}
+            <div class="actions">
+              <a class="button primary" href="{{ venue_url | append: '#book' | relative_url }}">Book a table<span class="sr-only"> in {{ venue.name }}</span></a>
+              {% if delivery %}
+                <a class="button secondary" href="{{ delivery.url }}">Order on Just Eat<span class="sr-only"> from {{ venue.name }}</span></a>
+              {% else %}
+                <a class="button secondary" href="tel:{{ venue.phone_link }}">Call to order<span class="sr-only"> for collection in {{ venue.name }}</span></a>
+              {% endif %}
+            </div>
+            <div class="actions">
+              <a href="{{ venue_url | append: '#menus' | relative_url }}">View menus<span class="sr-only"> for {{ venue.name }}</span></a>
             </div>
           </div>
-        </div>
-        {% endfor %}
+        </article>
+      {% endfor %}
+    </div>
+    <aside class="lunchbox-promo" id="lunchbox" aria-labelledby="lunchbox-title">
+      <div>
+        <h3 id="lunchbox-title">Lunchboxes for one</h3>
+        <p>Thai curries and noodles to go, {{ lunchboxes.hours }}. Collection from {{ lunchboxes.items.first.price }}. Delivery in Newcastle and Durham.</p>
+      </div>
+      <a class="button secondary" href="#restaurants" data-picker="takeaway-lunchboxes-picker" aria-haspopup="dialog">View lunchboxes</a>
+    </aside>
+  </section>
+
+  <section class="food-section" id="food" aria-labelledby="food-title">
+    <div class="wrap food-inner">
+      <picture>
+        <source type="image/webp" srcset="{{ '/assets/newsite/shared-table.webp' | relative_url }}">
+        <img src="{{ '/assets/img/gallery/large/gallery-4.jpg' | relative_url }}" loading="lazy" width="1200" height="795" alt="Thai dishes ready to share at a Nadon Thai table">
+      </picture>
+      <div>
+        <h2 id="food-title">A little of what we cook</h2>
+        <p class="lead">Coconut curries, wok-fried noodles, hot and sour soups and dishes to share. Browse lunch, evening and takeaway menus for your restaurant.</p>
+        <ul class="menu-location-links">
+          {% for venue in venues %}
+          <li><a href="{{ '/' | append: venue.slug | append: '/#menus' | relative_url }}">{{ venue.name }} menus <span class="link-arrow" aria-hidden="true"></span></a></li>
+          {% endfor %}
+        </ul>
       </div>
     </div>
   </section>
-
-  <!-- Our Food Section -->
-  <section id="our-food" class="our-food">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title">
-        <h2>Taste</h2>
-        <p>Our Food</p>
-      </div>
-
-      <div class="row align-items-center">
-        <div class="col-lg-6">
-          <picture>
-            <source srcset="{{ '/assets/img/gallery/large/gallery-1.jpg' | relative_url }}" media="(min-width: 992px)">
-            <source srcset="{{ '/assets/img/gallery/medium/gallery-1.jpg' | relative_url }}" media="(min-width: 768px)">
-            <img src="{{ '/assets/img/gallery/small/gallery-1.jpg' | relative_url }}" alt="Thai cuisine" class="img-fluid food-img">
-          </picture>
-        </div>
-        <div class="col-lg-6 pt-4 pt-lg-0">
-          <p>We serve a wide range of traditional Thai dishes, including:</p>
-          <ul class="food-list">
-            <li>Classic Pad Thai</li>
-            <li>Rich and aromatic Thai curries</li>
-            <li>Fresh stir-fries and seafood dishes</li>
-            <li>Vegetarian and vegan options</li>
-          </ul>
-          <p>Every dish is prepared using authentic ingredients to deliver real Thai flavour.</p>
-          <a href="{{ '/menu/' | relative_url }}" class="btn-gold">Explore Full Menu</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Dine With Us Section -->
-  <section id="why-us" class="why-us section-bg">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title">
-        <h2>Experience</h2>
-        <p>Why Dine With Us</p>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="box">
-            <span>01</span>
-            <h4>Authentic Thai Cooking</h4>
-            <p>Prepared by experienced chefs using traditional methods.</p>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="box">
-            <span>02</span>
-            <h4>Family-Run Restaurant</h4>
-            <p>Serving customers across the North East since 2010.</p>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-          <div class="box">
-            <span>03</span>
-            <h4>Fresh Ingredients</h4>
-            <p>Quality produce used in every dish.</p>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-          <div class="box">
-            <span>04</span>
-            <h4>Three Locations</h4>
-            <p>Morpeth, Newcastle and Durham.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Takeaway Section -->
-  <section id="takeaway" class="takeaway" style="background-image: url('{{ '/assets/img/events-bg.jpg' | relative_url }}')">
-    <div class="container text-center" data-aos="fade-up">
-      <div class="section-title">
-        <h2>At Home</h2>
-        <p>Takeaway and Delivery</p>
-      </div>
-      <p class="takeaway-text">Prefer to enjoy Nadon Thai at home? We offer takeaway and collection across all locations, with the same quality and flavour as dining in.</p>
-      <div class="takeaway-links">
-        {% for location in site.data.locations %}
-        {% if location.delivery_links %}
-        <div class="takeaway-location">
-          <h4>{{ location.name }}</h4>
-          {% include delivery-buttons.html location=location %}
-        </div>
-        {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section id="testimonials" class="testimonials section-bg">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title">
-        <h2>Reviews</h2>
-        <p>What Our Customers Say</p>
-      </div>
-
-      <div class="row">
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="testimonial-card">
-            <p>"Great food and friendly service — always consistent."</p>
-          </div>
-        </div>
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="testimonial-card">
-            <p>"Best Thai food we've had locally."</p>
-          </div>
-        </div>
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="testimonial-card">
-            <p>"Lovely atmosphere and authentic dishes."</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Special Offers Section -->
-  <section id="special-offers" class="special-offers">
-    <div class="container text-center" data-aos="fade-up">
-      <div class="section-title">
-        <h2>Special Offers</h2>
-        <p>A Little Something for Your Inbox</p>
-      </div>
-      {% include special-offers-form.html %}
-    </div>
-  </section>
-
-  <!-- Find Us Section -->
-  <section id="find-us" class="find-us">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title">
-        <h2>Visit</h2>
-        <p>Find Us</p>
-      </div>
-
-      <div class="row">
-        {% for location in site.data.locations %}
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.index | times: 100 }}">
-          <div class="find-us-card">
-            <h4>{{ location.name }}</h4>
-            <p>
-              {{ location.address.street }}<br>
-              {{ location.address.city }}<br>
-              {{ location.address.postcode }}
-            </p>
-            <p>
-              <a href="tel:{{ location.phone_link }}">{{ location.phone }}</a><br>
-              <a href="mailto:{{ location.email }}">{{ location.email }}</a>
-            </p>
-            <p>
-              <strong>Opening Hours:</strong><br>
-              Lunch: {{ location.hours.lunch }}<br>
-              Dinner: {{ location.hours.dinner }}<br>
-              {{ location.hours.weekend_note }}
-            </p>
-            <a href="{{ '/' | append: location.slug | append: '/' | relative_url }}" class="btn-outline-gold">View Location</a>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA Section -->
-  <section id="final-cta" class="final-cta" style="background-image: url('{{ '/assets/img/about-bg.jpg' | relative_url }}')">
-    <div class="container text-center" data-aos="fade-up">
-      <h3>Ready to Enjoy Authentic Thai Food?</h3>
-      <p>Book your table or order takeaway today.</p>
-      <div class="btns">
-        <a href="{{ '/book-a-table/' | relative_url }}" class="btn-gold">Book a Table</a>
-        <a href="#takeaway" class="btn-outline-gold">Order Now</a>
-      </div>
-    </div>
-  </section>
-
-  {% include gallery.html %}
 </main>

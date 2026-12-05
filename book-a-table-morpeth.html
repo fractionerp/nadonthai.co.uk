@@ -1,9 +1,13 @@
 ---
-layout: booking
+layout: newsite
 title: Book a Table - Nadon Thai Morpeth
 description: "Reserve your table at Nadon Thai Morpeth. Enjoy authentic Thai cuisine in the heart of Morpeth, Northumberland."
-keywords: "book table morpeth, nadon thai morpeth reservation, thai restaurant morpeth booking"
 location_id: morpeth
 formspree_id: "https://formspree.io/f/maypklnn"
 last_modified_at: 2026-11-14
 ---
+
+{% assign venue = site.data.locations | where: 'id', page.location_id | first %}
+<main id="main">
+  {% include newsite-booking.html venue=venue standalone=true %}
+</main>

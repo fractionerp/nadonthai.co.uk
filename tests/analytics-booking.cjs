@@ -77,7 +77,7 @@ const assert = require('assert/strict');
   await visit('/success-morpeth/?analytics_debug=1');
   assert.equal((await queue()).length, 0);
   await visit('/');
-  await Promise.all([page.waitForURL('**/book-a-table-newcastle/'), page.locator('#locations a[href="/book-a-table-newcastle/"]').click()]);
+  await Promise.all([page.waitForURL('**/nadon-thai-newcastle/#book'), page.locator('#restaurants a[href="/nadon-thai-newcastle/#book"]').click()]);
   assert.equal((await queue()).length, 0);
   assert.equal(requests.length, 0);
   assert.equal((await context.cookies()).filter(c => c.name.startsWith('_ga')).length, 0);
@@ -92,8 +92,8 @@ const assert = require('assert/strict');
 
   for (const site of ['newcastle', 'durham', 'morpeth']) {
     await visit('/nadon-thai-' + site + '/?analytics_debug=1');
-    const destination = '/book-a-table-' + site + '/';
-    await Promise.all([page.waitForURL(origin + destination), page.locator('#hero a[href="' + destination + '"]').click()]);
+    const destination = '/nadon-thai-' + site + '/?analytics_debug=1#book';
+    await Promise.all([page.waitForURL(origin + destination), page.locator('.location-hero a[href="#book"]').click()]);
     await page.waitForLoadState('networkidle');
     const clicked = (await queue()).filter(call => call[0] === 'event' && call[1] === 'book_click' && call[2].site === site);
     assert.equal(clicked.length, 1);
@@ -110,7 +110,7 @@ const assert = require('assert/strict');
   await visit('/?analytics_debug=1');
   await page.evaluate(() => {
     const fixtures = [
-      ['#header', 'header', 'btn-book'], ['#hero', 'hero', 'btn-book'],
+      ['.site-header', 'header', 'btn-book'], ['.home-hero', 'hero', 'btn-book'],
       ['#main', 'btn-gold', 'btn-gold'], ['#main', 'site_page', '']
     ];
     window.clickDefaults = [];

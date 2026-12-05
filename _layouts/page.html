@@ -1,20 +1,8 @@
 ---
-layout: default
+layout: newsite
 ---
-<main id="main">
-  <section class="breadcrumbs">
-    <div class="container">
-      <h2>{{ page.title }}</h2>
-    </div>
-  </section>
-
-  <section class="inner-page{% if page.section_bg %} section-bg{% endif %}">
-    <div class="container">
-      {{ content }}
-    </div>
-  </section>
-
-  {% if page.show_gallery %}
-  {% include gallery.html %}
-  {% endif %}
+<main id="main" class="wrap section content-page">
+  <h1>{{ page.title }}</h1>
+  {{ content }}
+  {% if page.show_gallery %}{% include gallery.html %}{% endif %}
 </main>

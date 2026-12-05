@@ -481,3 +481,82 @@ address { font-style: normal; }
   .site-header .wordmark img { width: 64px; }
   .site-header .button { font-size: .8125rem; }
 }
+
+.link-arrow {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: .875em;
+  height: .875em;
+  vertical-align: -.1em;
+}
+.link-arrow::before, .link-arrow::after {
+  content: "";
+  position: absolute;
+}
+.link-arrow::before {
+  top: 50%;
+  left: 3%;
+  width: 94%;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.link-arrow::after {
+  top: 13%;
+  right: 13%;
+  width: 47%;
+  height: 47%;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
+.visit-inner .visit-address {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+.visit-address strong { color: inherit; }
+
+.content-page { min-height: 48vh; }
+.content-page h1, .booking-inner h1 { font-size: clamp(2.15rem, 5vw, 3.75rem); }
+.content-page > p, .content-page > ul, .content-page .privacy-content { max-width: 75ch; }
+.content-page > :not(:first-child) { margin-top: var(--space-4); }
+.content-page > h2 { margin-top: var(--space-8); }
+.content-page .restaurant-grid h2 { margin-bottom: var(--space-2); }
+.content-page .restaurant-grid address { margin-bottom: var(--space-4); }
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: var(--space-4);
+}
+.photo-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.booking-request fieldset { min-width: 0; }
+.booking-request .booking-time-group + .booking-time-group { margin-top: var(--space-3); }
+.booking-request .booking-time-heading { margin: 0 0 var(--space-2); font-weight: 700; }
+.booking-request .form-check-label { font-size: 14px; cursor: pointer; }
+#marketing-opt-in {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 .25rem 0 0;
+  vertical-align: -.15em;
+  border: 1px solid #cda45e;
+  border-radius: 2px;
+  background: #fff8ed;
+  cursor: pointer;
+}
+#marketing-opt-in:checked {
+  background: #cda45e url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230c0b09' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") center / contain no-repeat;
+}
+#marketing-opt-in:focus-visible {
+  outline: 2px solid #cda45e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 .25rem rgba(205, 164, 94, .25);
+}

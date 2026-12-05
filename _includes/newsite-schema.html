@@ -1,4 +1,4 @@
-{% assign homepage_url = '/newsite/' | absolute_url %}
+{% assign homepage_url = '/' | absolute_url %}
 {% if include.venue %}
   {% assign location = include.venue %}
   {% assign location_url = page.url | absolute_url %}
@@ -9,6 +9,7 @@
   {% if location.id == 'morpeth' %}{% assign festive_hours = site.data.festive.morpeth %}{% endif %}
   {% assign festive_end = festive_hours | last %}
   {% assign today = site.time | date: '%Y-%m-%d' %}
+  {% assign delivery = location.delivery_links | where: 'name', 'Just Eat' | first %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -17,6 +18,8 @@
   "name": {{ 'Nadon Thai ' | append: location.name | jsonify }},
   "url": {{ location_url | jsonify }},
   "image": {{ include.image | absolute_url | jsonify }},
+  "logo": {{ '/assets/img/nadonlogo.png' | absolute_url | jsonify }},
+  "email": {{ location.email | jsonify }},
   "telephone": {{ location.phone_link | remove_first: '0' | prepend: '+44' | jsonify }},
   "address": {
     "@type": "PostalAddress",
@@ -59,10 +62,25 @@
   "acceptsReservations": {{ location_url | append: '#book' | jsonify }},
   "menu": {{ location_url | append: '#menus' | jsonify }},
   "priceRange": "££",
+  "sameAs": {{ location.same_as | jsonify }},
+  "potentialAction": [
+    { "@type": "ReserveAction", "target": { "@type": "EntryPoint", "urlTemplate": {{ location_url | append: '#book' | jsonify }} } }
+    {% if delivery %}, { "@type": "OrderAction", "target": { "@type": "EntryPoint", "urlTemplate": {{ delivery.url | jsonify }} } }{% endif %}
+  ],
   "parentOrganization": { "@id": {{ homepage_url | append: '#organization' | jsonify }} }
 }
 </script>
 {% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": {{ homepage_url | append: '#website' | jsonify }},
+  "name": "Nadon Thai",
+  "url": {{ homepage_url | jsonify }},
+  "publisher": { "@id": {{ homepage_url | append: '#organization' | jsonify }} }
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,12 +89,14 @@
   "name": "Nadon Thai",
   "url": {{ homepage_url | jsonify }},
   "logo": {{ '/assets/img/nadonlogo.png' | absolute_url | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "sameAs": [{{ site.social.instagram | jsonify }}, {{ site.social.facebook | jsonify }}],
   "subOrganization": [
     {% for location in include.venues %}
     {
-      "@id": {{ '/newsite/' | append: location.id | append: '/' | absolute_url | append: '#restaurant' | jsonify }},
+      "@id": {{ '/' | append: location.slug | append: '/' | absolute_url | append: '#restaurant' | jsonify }},
       "name": {{ 'Nadon Thai ' | append: location.name | jsonify }},
-      "url": {{ '/newsite/' | append: location.id | append: '/' | absolute_url | jsonify }}
+      "url": {{ '/' | append: location.slug | append: '/' | absolute_url | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]

@@ -27,3 +27,5 @@ if (seasonalNotices.length) {
   }).format(new Date());
   for (const notice of seasonalNotices) notice.hidden = today > notice.dataset.visibleUntil;
 }
+
+if (typeof GLightbox === 'function') GLightbox({ selector: '.gallery-lightbox' });

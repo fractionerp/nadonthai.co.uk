@@ -1,24 +1,12 @@
-<section id="gallery" class="gallery">
-  <div class="container">
-    <div class="section-title">
-      <h2>Gallery</h2>
-    </div>
-  </div>
-  <div class="container-fluid">
-    <div class="row g-0">
-      {% for i in (1..8) %}
-      <div class="col-lg-3 col-md-4">
-        <div class="gallery-item ratio ratio-4x3">
-          <a href="{{ '/assets/img/gallery/large/gallery-' | append: i | append: '.jpg' | relative_url }}" class="gallery-lightbox" data-gall="gallery-item">
-            <picture>
-              <source srcset="{{ '/assets/img/gallery/large/gallery-' | append: i | append: '.jpg' | relative_url }}" media="(min-width: 992px)">
-              <source srcset="{{ '/assets/img/gallery/medium/gallery-' | append: i | append: '.jpg' | relative_url }}" media="(min-width: 768px)">
-              <img src="{{ '/assets/img/gallery/small/gallery-' | append: i | append: '.jpg' | relative_url }}" alt="Gallery {{ i }}" class="img-fluid object-fit-cover" loading="lazy">
-            </picture>
-          </a>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+{% assign photo_descriptions = 'Thai lettuce wraps|A Nadon Thai dining room|Drinks at Nadon Thai|Thai dishes ready to share|A plated Thai dish|A main course at Nadon Thai|Thai curry, noodles and stir-fry on a shared table|Nadon Thai on Mosley Street in Newcastle' | split: '|' %}
+<div class="photo-gallery">
+  {% for number in (1..8) %}
+    {% assign photo = 'gallery-' | append: number %}
+    <a class="gallery-lightbox" data-gallery="nadon-thai" href="{{ '/assets/img/gallery/large/' | append: photo | append: '.jpg' | relative_url }}">
+      <picture>
+        <source type="image/webp" srcset="{{ '/assets/newsite/' | append: photo | append: '.webp' | relative_url }}">
+        <img src="{{ '/assets/img/gallery/medium/' | append: photo | append: '.jpg' | relative_url }}" width="640" height="480" loading="lazy" alt="{{ photo_descriptions[forloop.index0] }}">
+      </picture>
+    </a>
+  {% endfor %}
+</div>
