@@ -1,37 +1,70 @@
 <!doctype html>
 <html lang="en-GB">
+{% assign restaurant = site.data.locations | where: 'id', page.location_id | first %}
+{% assign venues = site.data.locations | sort: 'preview_order' %}
+{% assign social_image = page.image %}
+{% if restaurant %}{% assign social_image = '/assets/img/large/' | append: restaurant.image_file %}{% endif %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
-  <title>{{ page.title | escape }} | Nadon Thai</title>
+  {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nadon Thai">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ social_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="{{ social_image | absolute_url }}">
   <link rel="icon" href="{{ '/assets/img/icon.png' | relative_url }}">
-  <script src="{{ '/assets/newsite/type-preview.js' | relative_url }}"></script>
-  <link rel="stylesheet" href="{{ '/assets/newsite/style.css' | relative_url }}">
+  {% unless restaurant %}
+    <link rel="preload" as="image" type="image/webp" href="{{ '/assets/newsite/home-hero-mobile.webp' | relative_url }}" media="(max-width: 640px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="{{ '/assets/newsite/home-hero.webp' | relative_url }}" media="(min-width: 641px)" fetchpriority="high">
+  {% endunless %}
+  <link rel="stylesheet" href="{{ '/assets/newsite/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  <script src="{{ '/assets/newsite/actions.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+  {% include newsite-schema.html venue=restaurant venues=venues image=social_image %}
 </head>
 <body>
-  {% assign restaurant = site.data.locations | where: 'id', page.location_id | first %}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="{{ '/newsite/' | relative_url }}" class="wordmark">
         <img src="{{ '/assets/img/nadonlogo.png' | relative_url }}" width="215" height="100" alt="Nadon Thai home">
       </a>
-      <nav aria-label="Main navigation">
-        <a href="{{ '/newsite/#restaurants' | relative_url }}">Restaurants</a>
-        <a href="{% if restaurant %}#menus{% else %}{{ '/newsite/#food' | relative_url }}{% endif %}">Menus</a>
-        <a class="header-gifts" href="{{ '/gift-vouchers/' | relative_url }}">Gift vouchers</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {% include newsite-nav-links.html %}
       </nav>
-      {% if restaurant %}
-        <a class="button primary" href="{{ restaurant.booking_slug | prepend: '/' | append: '/' | relative_url }}">Book a table</a>
-      {% else %}
-        <a class="button primary" href="{{ '/newsite/#restaurants' | relative_url }}">Book a table</a>
-      {% endif %}
+      <div class="header-actions">
+        {% if restaurant %}
+          <a class="button primary" href="#book">Book</a>
+        {% else %}
+          <a class="button primary" href="#restaurants" data-picker="book-picker" aria-haspopup="dialog">Book</a>
+        {% endif %}
+        <a class="button secondary" href="{{ '/newsite/#restaurants' | relative_url }}" data-picker="order-picker" aria-haspopup="dialog">Order</a>
+        {% if restaurant %}
+          <a class="button header-menu" href="#menus">Menu</a>
+        {% else %}
+          <a class="button header-menu" href="#restaurants" data-picker="menus-picker" aria-haspopup="dialog">Menu</a>
+        {% endif %}
+        <details class="mobile-nav">
+          <summary aria-label="Site navigation"><span aria-hidden="true"></span></summary>
+          <nav aria-label="Main navigation">
+            {% include newsite-nav-links.html %}
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   {{ content }}
+
+  {% include newsite-pickers.html city_page=restaurant %}
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
@@ -39,7 +72,7 @@
         <img src="{{ '/assets/img/nadonlogo.png' | relative_url }}" width="215" height="100" alt="Nadon Thai home">
       </a>
       <nav aria-label="Restaurant locations">
-        {% for venue in site.data.locations %}
+        {% for venue in venues %}
           <a href="{{ '/newsite/' | append: venue.id | append: '/' | relative_url }}">{{ venue.name }}</a>
         {% endfor %}
       </nav>
@@ -48,14 +81,6 @@
         <a href="{{ site.social.instagram }}">Instagram</a>
         <a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a>
       </nav>
-    </div>
-    <div class="wrap type-preview" hidden>
-      <label for="preview-typeface">Preview heading font</label>
-      <select id="preview-typeface">
-        <option value="display">DM Serif Display</option>
-        <option value="lora">Lora</option>
-        <option value="sans">Source Sans 3</option>
-      </select>
     </div>
   </footer>
 </body>

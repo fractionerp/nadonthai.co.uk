@@ -1,5 +1,8 @@
 (() => {
   const browser = document.getElementById('menu-browser');
+  // Leave the native menus in place if the browser receives an older stylesheet.
+  if (getComputedStyle(browser).getPropertyValue('--menu-browser-ready').trim() !== '1') return;
+
   const controls = browser.querySelector('.menu-controls');
   const categoryNav = controls.querySelector('.menu-category-nav');
   const menuSelect = document.getElementById('menu-type-select');
@@ -16,8 +19,10 @@
 
     menuSelect.add(new Option(link.textContent, panel.id));
     selections.set(panel.id, { menu, section: sections[0] });
-    for (const section of sections) selections.set(section.id, { menu, section });
-    if (nav) categoryNav.append(nav);
+    for (const section of sections) {
+      selections.set(section.id, { menu, section });
+      for (const dish of section.querySelectorAll('.dish[id]')) selections.set(dish.id, { menu, section, dish });
+    }
     return menu;
   });
 
@@ -31,14 +36,14 @@
     if (active?.menu !== menu) {
       for (const option of menus) {
         option.panel.hidden = option !== menu;
-        if (option.nav) option.nav.hidden = option !== menu;
         setCurrent(option.link, option === menu);
       }
 
       menu.panel.open = true;
+      categoryNav.replaceChildren(...(menu.nav ? [menu.nav] : []));
       menuSelect.value = menu.panel.id;
       categorySelect.replaceChildren(...menu.sections.map(category => (
-        new Option(category.querySelector('h4').textContent, category.id)
+        new Option(category.querySelector('h3').textContent, category.id)
       )));
       categorySelect.disabled = menu.sections.length === 1;
     }
@@ -57,9 +62,11 @@
 
   function navigate(id, fromOutside = false) {
     if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
-    show(selections.get(id));
-    if (fromOutside || browser.getBoundingClientRect().top < 0) browser.scrollIntoView();
-    if (fromOutside) active.menu.panel.querySelector('.service-title').focus({ preventScroll: true });
+    const selection = selections.get(id);
+    show(selection);
+    if (selection.dish) selection.dish.scrollIntoView();
+    else if (fromOutside || browser.getBoundingClientRect().top < 0) browser.scrollIntoView();
+    if (fromOutside) active.section.querySelector('h3').focus({ preventScroll: true });
   }
 
   const defaultSelection = selections.get(menus[0].panel.id);
@@ -93,7 +100,7 @@
     const selection = selections.get(location.hash.slice(1));
     if (selection) {
       show(selection);
-      browser.scrollIntoView();
+      (selection.dish ?? browser).scrollIntoView();
     } else if (!location.hash || location.hash === '#menus') {
       show(defaultSelection);
     }

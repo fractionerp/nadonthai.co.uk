@@ -1,0 +1,36 @@
+{% assign venues = site.data.locations | sort: 'preview_order' %}
+{% unless include.city_page %}
+  {% assign actions = 'book,menus' | split: ',' %}
+  {% for action in actions %}
+    {% if action == 'book' %}{% assign title = 'Book a table' %}{% else %}{% assign title = 'View menus' %}{% endif %}
+    <dialog id="{{ action }}-picker" class="location-picker" aria-labelledby="{{ action }}-picker-title">
+      <div class="picker-heading">
+        <h2 id="{{ action }}-picker-title">{{ title }}</h2>
+        <form method="dialog"><button class="picker-close" aria-label="Close">×</button></form>
+      </div>
+      <ul>
+        {% for venue in venues %}
+          <li><a href="{{ '/newsite/' | append: venue.id | append: '/#' | append: action | relative_url }}"><strong>{{ venue.name }}</strong><span>{{ title }} <span aria-hidden="true">→</span></span></a></li>
+        {% endfor %}
+      </ul>
+    </dialog>
+  {% endfor %}
+{% endunless %}
+<dialog id="order-picker" class="location-picker" aria-labelledby="order-picker-title">
+  <div class="picker-heading">
+    <h2 id="order-picker-title">Order takeaway</h2>
+    <form method="dialog"><button class="picker-close" aria-label="Close ordering picker">×</button></form>
+  </div>
+  <ul>
+    {% for venue in venues %}
+      {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
+      <li{% unless delivery %} class="collection-choice"{% endunless %}>
+        {% if delivery %}
+          <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span aria-hidden="true">↗</span></span></a>
+        {% else %}
+          <a href="tel:{{ venue.phone_link }}"><strong>{{ venue.name }}</strong><span>Call to order for collection</span></a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</dialog>

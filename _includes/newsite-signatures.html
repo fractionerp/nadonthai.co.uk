@@ -1,0 +1,34 @@
+<section class="wrap section signatures" aria-labelledby="signatures-title">
+  <h2 id="signatures-title">Our signatures</h2>
+  <ul class="signature-grid">
+    {% for signature in site.data.signatures %}
+      {% assign category = site.data.newsite_menus.evening.sections | where: 'title', signature.section | first %}
+      {% assign dish = category.items | where: 'name', signature.dish | first %}
+      {% assign section_id = category.title | slugify %}
+      {% assign dish_id = dish.name | slugify %}
+      {% assign name = signature.name | default: dish.name %}
+      {% assign price = dish.price.city | default: dish.price %}
+      {% if signature.option %}
+        {% assign option = category.options | where: 'name', signature.option | first %}
+        {% assign price = option.price.city | default: option.price | prepend: 'From ' %}
+      {% endif %}
+      <li class="signature-card">
+        {% if signature.photo %}
+          <img class="signature-photo" src="{{ signature.photo | relative_url }}" alt="{{ name }}" width="640" height="640" loading="lazy" decoding="async">
+        {% else %}
+          <div class="signature-photo signature-placeholder" role="img" aria-label="Photo pending for {{ name }}"></div>
+        {% endif %}
+        <div class="signature-copy">
+          <div class="signature-heading"><h3>{{ name }}</h3><span>{{ price }}</span></div>
+          <p>{{ signature.description | default: dish.description }}</p>
+          {% if signature.option %}<p class="signature-detail">{{ signature.option }} available</p>{% endif %}
+          {% if signature.heat %}<p class="signature-detail">{{ signature.heat }}</p>{% endif %}
+          <div class="signature-actions">
+            <a href="{{ '/newsite/newcastle/#evening-' | append: section_id | append: '-' | append: dish_id | relative_url }}">See the menu<span class="sr-only"> for {{ name }}</span></a>
+            <a href="#restaurants" data-picker="order-picker" data-delivery-only aria-haspopup="dialog">Order on Just Eat<span class="sr-only"> for {{ name }}</span></a>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,10 @@
+- dish: Pad Thai noodles
+  name: Pad Thai
+  section: Noodles and fried rice
+  option: Vegetables and tofu
+- dish: Weeping tiger
+  section: Chef’s specials
+  description: Thinly sliced sirloin in a spicy house sauce, served on a sizzling plate.
+  heat: Spicy
+- dish: Lamb shank massaman
+  section: Chef’s specials

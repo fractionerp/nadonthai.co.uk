@@ -1,0 +1,4 @@
+<dl class="hours">
+  <div><dt>Lunch</dt><dd>{{ include.venue.hours.lunch | replace: '.', ':' }}</dd></div>
+  <div><dt>Dinner</dt><dd>{{ include.venue.hours.dinner }}<br>{{ include.venue.hours.weekend_note }}</dd></div>
+</dl>

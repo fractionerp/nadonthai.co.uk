@@ -7,18 +7,26 @@ layout: newsite
 {% assign menu_ids = 'evening,lunch,takeaway,happy-hour,childrens,dessert,christmas' | split: ',' %}
 {% assign file_labels = 'Evening Menu,Lunch Menu,Take Away,Happy Hour,Childrens,Dessert,Christmas Menu' | split: ',' %}
 {% assign directions = venue.address.street | append: ', ' | append: venue.address.city | append: ' ' | append: venue.address.postcode | url_encode %}
-{% assign booking_url = venue.booking_slug | prepend: '/' | append: '/' | relative_url %}
+{% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
+{% assign festive_hours = site.data.festive[group] %}
+{% assign festive_end = festive_hours | last %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
 
 <main id="main">
   <section class="hero location-hero">
     <div class="hero-copy">
       <a class="back-link" href="{{ '/newsite/#restaurants' | relative_url }}">← All restaurants</a>
       <p class="eyebrow">Nadon Thai</p>
-      <h1>{{ venue.name }}</h1>
-      <p class="lead">{{ venue.description }}</p>
+      <h1>{{ page.heading }}</h1>
+      {% include newsite-reviews.html venue=venue %}
       <div class="actions">
-        <a class="button primary" href="{{ booking_url }}">Book a table</a>
-        <a class="button secondary" href="#menus">View menus</a>
+        <a class="button primary" href="#book">Book a table</a>
+        {% if delivery %}
+          <a class="button secondary" href="{{ delivery.url }}">Order on Just Eat</a>
+        {% else %}
+          <a class="button secondary" href="tel:{{ venue.phone_link }}">Call to order for collection</a>
+        {% endif %}
+        <a class="back-link hero-menu-link" href="#menus">View menus</a>
       </div>
     </div>
     <picture class="hero-photo">
@@ -35,6 +43,28 @@ layout: newsite
       <a href="#visit">Opening hours</a>
     </div>
   </div>
+
+  <section class="booking-section" id="book" aria-labelledby="book-title">
+    <div class="wrap booking-inner">
+      <div>
+        <h2 id="book-title">Book a table</h2>
+        {% if venue.booking_url %}
+          <p><a href="{{ venue.booking_url }}">Open booking form in its own page</a></p>
+        {% else %}
+          <p>Request a booking and we’ll reply to confirm. For a table today, call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a>.</p>
+        {% endif %}
+      </div>
+      {% if venue.booking_url %}
+        <iframe class="booking-frame" src="{{ venue.booking_url | replace: '/booking', '/widget/booking' }}?lang=en&amp;consent_analytics=false&amp;consent_ads=false" title="Book a table at Nadon Thai {{ venue.name }} with resOS" loading="lazy" allow="payment"></iframe>
+      {% else %}
+        {% assign booking_page = site.pages | where: 'location_id', venue.id | where_exp: 'item', 'item.formspree_id' | first %}
+        {% assign location = venue %}
+        <div class="booking-request">
+          {% include booking-request.html endpoint=booking_page.formspree_id %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
 
   <section class="wrap section menu-section" id="menus" aria-labelledby="menus-title">
     <h2 id="menus-title">Menus</h2>
@@ -84,10 +114,28 @@ layout: newsite
       <div class="visit-grid">
         <div>
           <h3>Opening hours</h3>
-          <dl class="hours">
-            <div><dt>Lunch</dt><dd>{{ venue.hours.lunch }}</dd></div>
-            <div><dt>Dinner</dt><dd>{{ venue.hours.dinner }}<br>{{ venue.hours.weekend_note }}</dd></div>
-          </dl>
+          {% include newsite-hours.html venue=venue %}
+          {% if today <= festive_end.date %}
+            <div class="festive-hours" data-visible-until="{{ festive_end.date }}">
+              <h4>Festive opening hours</h4>
+              <dl class="hours">
+                {% for day in festive_hours %}
+                  <div>
+                    <dt><time datetime="{{ day.date }}">{{ day.label }}</time></dt>
+                    <dd>
+                      {% if day.lunch %}
+                        Lunch {{ venue.hours.lunch | replace: '.', ':' }} · Dinner {{ day.opens }}–{{ day.closes }}
+                      {% elsif day.opens %}
+                        Lunch closed · {{ day.opens }}–{{ day.closes }}
+                      {% else %}
+                        Closed
+                      {% endif %}
+                    </dd>
+                  </div>
+                {% endfor %}
+              </dl>
+            </div>
+          {% endif %}
         </div>
         <div>
           <h3>Find us</h3>
@@ -97,13 +145,16 @@ layout: newsite
         <div>
           <h3>Takeaway</h3>
           <p><a href="#menu-takeaway">View the takeaway menu</a></p>
-          <p>Call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a> to arrange collection.</p>
-          {% assign delivery = venue.delivery_links | where: 'preferred', true | first %}
-          {% if delivery %}<p><a href="{{ delivery.url }}">Order on {{ delivery.name }} <span aria-hidden="true">↗</span></a></p>{% endif %}
+          {% if delivery %}
+            <p><a href="{{ delivery.url }}">Order on Just Eat <span aria-hidden="true">↗</span></a></p>
+          {% else %}
+            <p>Collection only. Call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a> to order.</p>
+          {% endif %}
         </div>
       </div>
+      <div class="actions visit-booking"><a class="button primary" href="#book">Book a table</a></div>
     </div>
   </section>
 </main>
 
-<script src="{{ '/assets/newsite/menu-browser.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/newsite/menu-browser.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>

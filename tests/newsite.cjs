@@ -6,13 +6,45 @@ const path = require('node:path');
 const root = path.resolve(process.argv[2] || '_site');
 const read = filename => fs.readFileSync(path.join(root, filename), 'utf8');
 const home = read('newsite/index.html');
+const assetVersion = home.match(/\/assets\/newsite\/style\.css\?v=(\d{14})"/)?.[1];
+assert.ok(assetVersion, 'Preview stylesheet is versioned to avoid stale styles');
+assert.match(home, /<link rel="preload" as="image" type="image\/webp"/);
+for (const image of ['home-hero.webp', 'home-hero-mobile.webp']) {
+  assert.ok(fs.statSync(path.join(root, 'assets/newsite', image)).size < 200_000);
+}
+assert.doesNotMatch(home, /Preview heading font/);
+assert.doesNotMatch(home, /class="google-review-link"/, 'Reviews live on the branch pages');
+const signatureLinks = [...home.matchAll(/href="[^"]*\/newsite\/newcastle\/#(evening-[^"]+)"[^>]*>See the menu/g)].map(([, id]) => id);
+assert.deepEqual(signatureLinks, [
+  'evening-noodles-and-fried-rice-pad-thai-noodles',
+  'evening-chef-s-specials-weeping-tiger',
+  'evening-chef-s-specials-lamb-shank-massaman'
+]);
+assert.match(home, /Pad Thai<\/h3><span>From £15\.00/);
+assert.match(home, /Weeping tiger<\/h3><span>£21\.00/);
+assert.match(home, /Lamb shank massaman<\/h3><span>£21\.00/);
 const menus = {};
 
-for (const location of ['morpeth', 'newcastle', 'durham']) {
+for (const location of ['newcastle', 'durham', 'morpeth']) {
   assert.match(home, new RegExp('/newsite/' + location + '/#menus'));
+  assert.match(home, new RegExp('/newsite/' + location + '/#book'));
   const page = read('newsite/' + location + '/index.html');
+  assert.ok(page.includes(`/assets/newsite/menu-browser.js?v=${assetVersion}"`), 'Menu script uses the same asset version');
   assert.match(page, /<meta name="robots" content="noindex, follow">/);
-  assert.match(page, new RegExp('/book-a-table-' + location + '/'));
+  assert.match(page, new RegExp('<h1>Thai restaurant in ' + location, 'i'));
+  assert.match(page, /<link rel="canonical"/);
+  assert.match(page, /<meta property="og:image"/);
+  assert.match(page, /<meta name="twitter:image"/);
+  assert.match(page, /aria-label="Read Google reviews for Nadon Thai /);
+  assert.match(page, /id="book"/);
+  assert.doesNotMatch(page, /\/book-a-table-(morpeth|newcastle|durham)\//);
+  if (location === 'morpeth') {
+    assert.match(page, /<form action="https:\/\/formspree.io\//);
+    assert.match(page, /href="tel:01670641431">Call to order for collection/);
+  } else {
+    assert.match(page, /<iframe class="booking-frame" src="https:\/\/[^"]+\.resos\.com\/widget\/booking\?lang=en&amp;consent_analytics=false&amp;consent_ads=false"/);
+    assert.match(page, /href="https:\/\/www.just-eat.co.uk\/[^"]+">Order on Just Eat/);
+  }
   assert.match(page, new RegExp('/assets/menus/menu-' + location + '-takeaway.pdf'));
   assert.match(page, /\/assets\/menus\/menu-allergies\.pdf/);
   assert.doesNotMatch(page, /"price"=>|Liquid error|<dd>\s*<\/dd>/);
@@ -22,6 +54,8 @@ for (const location of ['morpeth', 'newcastle', 'durham']) {
   );
   assert.deepEqual(Object.keys(menus[location]), ['evening', 'lunch', 'takeaway', 'happy-hour', 'childrens', 'dessert', 'christmas']);
 }
+const newcastle = read('newsite/newcastle/index.html');
+for (const id of signatureLinks) assert.ok(newcastle.includes(`id="${id}"`), 'Signature points to a real dish');
 
 for (const service of Object.keys(menus.newcastle)) {
   const removePdf = markup => markup.replace(/<a class="print-menu"[^>]*>[^<]*<\/a>/, '');
@@ -30,14 +64,14 @@ for (const service of Object.keys(menus.newcastle)) {
   assert.match(menus.morpeth[service], /class="print-menu"/);
 }
 
-assert.match(menus.newcastle.evening, /Lamb shank massaman<\/h5><span>£21\.00/);
+assert.match(menus.newcastle.evening, /Lamb shank massaman<\/h4><span>£21\.00/);
 assert.doesNotMatch(menus.morpeth.evening, /Lamb shank massaman/);
-assert.match(menus.morpeth.evening, /Three-flavoured prawns<\/h5><span>£17\.00/);
+assert.match(menus.morpeth.evening, /Three-flavoured prawns<\/h4><span>£17\.00/);
 assert.doesNotMatch(menus.newcastle.evening, /Three-flavoured prawns/);
 assert.match(menus.morpeth.evening, /Vegetables and tofu<\/dt><dd>£14\.25/);
 assert.match(menus.newcastle.lunch, /Tapas sets/);
 assert.match(menus.morpeth.lunch, /One course<\/dt><dd>£12\.00/);
-assert.match(menus.morpeth.takeaway, /Spare ribs in red wine sauce<\/h5><span>£7\.50/);
+assert.match(menus.morpeth.takeaway, /Spare ribs in red wine sauce<\/h4><span>£7\.50/);
 assert.doesNotMatch(menus.newcastle.takeaway, /Spare ribs in red wine sauce/);
 assert.doesNotMatch(read('sitemap.xml'), /\/newsite\//);
 assert.ok(!fs.existsSync(path.join(root, '_brand')));

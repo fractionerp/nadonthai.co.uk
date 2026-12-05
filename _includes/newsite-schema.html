@@ -1,0 +1,85 @@
+{% assign homepage_url = '/newsite/' | absolute_url %}
+{% if include.venue %}
+  {% assign location = include.venue %}
+  {% assign location_url = page.url | absolute_url %}
+  {% assign lunch = location.hours.lunch | replace: '.', ':' | split: ' - ' %}
+  {% assign dinner = location.hours.dinner | split: ' (' | first | split: ' - ' %}
+  {% assign weekend_dinner = location.hours.weekend_note | split: ': ' | last | split: ' - ' %}
+  {% assign festive_hours = site.data.festive.city %}
+  {% if location.id == 'morpeth' %}{% assign festive_hours = site.data.festive.morpeth %}{% endif %}
+  {% assign festive_end = festive_hours | last %}
+  {% assign today = site.time | date: '%Y-%m-%d' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": {{ location_url | append: '#restaurant' | jsonify }},
+  "name": {{ 'Nadon Thai ' | append: location.name | jsonify }},
+  "url": {{ location_url | jsonify }},
+  "image": {{ include.image | absolute_url | jsonify }},
+  "telephone": {{ location.phone_link | remove_first: '0' | prepend: '+44' | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ location.address.street | jsonify }},
+    "addressLocality": {{ location.address.city | jsonify }},
+    "addressRegion": {{ location.address.region | jsonify }},
+    "postalCode": {{ location.address.postcode | jsonify }},
+    "addressCountry": "GB"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": {{ location.geo.lat }}, "longitude": {{ location.geo.lng }} },
+  "hasMap": "https://www.google.com/maps/place/?q=place_id:{{ location.place_id }}",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": {{ lunch.first | jsonify }}, "closes": {{ lunch.last | jsonify }} },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": {{ dinner.first | jsonify }}, "closes": {{ dinner.last | jsonify }} },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": {{ weekend_dinner.first | jsonify }}, "closes": {{ weekend_dinner.last | jsonify }} }
+  ],
+  {% if today <= festive_end.date %}
+  "specialOpeningHoursSpecification": [
+    {% for day in festive_hours %}
+    {% if day.lunch %}
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": {{ day.date | jsonify }},
+      "validThrough": {{ day.date | jsonify }},
+      "opens": {{ lunch.first | jsonify }},
+      "closes": {{ lunch.last | jsonify }}
+    },
+    {% endif %}
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": {{ day.date | jsonify }},
+      "validThrough": {{ day.date | jsonify }},
+      "opens": {{ day.opens | default: '00:00' | jsonify }},
+      "closes": {{ day.closes | default: '00:00' | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  {% endif %}
+  "servesCuisine": "Thai",
+  "acceptsReservations": {{ location_url | append: '#book' | jsonify }},
+  "menu": {{ location_url | append: '#menus' | jsonify }},
+  "priceRange": "££",
+  "parentOrganization": { "@id": {{ homepage_url | append: '#organization' | jsonify }} }
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": {{ homepage_url | append: '#organization' | jsonify }},
+  "name": "Nadon Thai",
+  "url": {{ homepage_url | jsonify }},
+  "logo": {{ '/assets/img/nadonlogo.png' | absolute_url | jsonify }},
+  "subOrganization": [
+    {% for location in include.venues %}
+    {
+      "@id": {{ '/newsite/' | append: location.id | append: '/' | absolute_url | append: '#restaurant' | jsonify }},
+      "name": {{ 'Nadon Thai ' | append: location.name | jsonify }},
+      "url": {{ '/newsite/' | append: location.id | append: '/' | absolute_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

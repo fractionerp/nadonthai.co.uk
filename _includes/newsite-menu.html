@@ -1,14 +1,11 @@
 {% assign menu = include.menu %}
 {% assign menu_group = include.group %}
 <details class="service-menu" id="menu-{{ include.menu_id }}"{% if include.menu_id == 'evening' %} open{% endif %}>
-  <summary><h3>{{ menu.title }} menu</h3></summary>
+  <summary><span class="service-name">{{ menu.title }} menu</span></summary>
   <div class="service-body">
-    <div class="service-heading">
-      <h3 class="service-title" tabindex="-1">{{ menu.title }} menu</h3>
-      {% if include.source_file %}
-        <a class="print-menu" href="{{ include.source_file.file | prepend: '/' | relative_url }}">{{ menu.title }} menu PDF</a>
-      {% endif %}
-    </div>
+    {% if include.source_file %}
+      <a class="print-menu" href="{{ include.source_file.file | prepend: '/' | relative_url }}" aria-label="{{ menu.title }} menu PDF">Menu PDF</a>
+    {% endif %}
     {% if menu.note %}<p class="menu-description">{{ menu.note }}</p>{% endif %}
     {% if menu.options %}
     <dl class="price-options" aria-label="Menu prices">
@@ -29,7 +26,7 @@
     {% for section in menu.sections %}
       {% assign section_id = section.title | slugify %}
       <section class="dish-section" id="{{ include.menu_id }}-{{ section_id }}" aria-labelledby="{{ include.menu_id }}-{{ section_id }}-title">
-        <h4 id="{{ include.menu_id }}-{{ section_id }}-title">{{ section.title }}</h4>
+        <h3 id="{{ include.menu_id }}-{{ section_id }}-title" tabindex="-1">{{ section.title }}</h3>
         {% if section.note %}<p class="menu-note">{{ section.note }}</p>{% endif %}
         {% if section.options %}
           <p class="price-label">Options for dishes without a listed price</p>
@@ -51,8 +48,8 @@
             {% assign dish_description = item.description[menu_group] | default: item.description %}
             {% assign dish_note = item.note %}
             {% if dish_note.city or dish_note.morpeth %}{% assign dish_note = dish_note[menu_group] %}{% endif %}
-            <li class="dish">
-              <div class="dish-heading"><h5>{{ item.name }}</h5>{% if dish_price %}<span>{{ dish_price }}</span>{% endif %}</div>
+            <li class="dish" id="{{ include.menu_id }}-{{ section_id }}-{{ item.name | slugify }}">
+              <div class="dish-heading"><h4>{{ item.name }}</h4>{% if dish_price %}<span>{{ dish_price }}</span>{% endif %}</div>
               {% if dish_description %}<p>{{ dish_description }}</p>{% endif %}
               {% if dish_note %}<p class="dish-note">{{ dish_note }}</p>{% endif %}
             </li>

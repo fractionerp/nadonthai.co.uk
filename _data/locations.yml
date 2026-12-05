@@ -1,6 +1,8 @@
 # Restaurant locations data
 - id: morpeth
   name: Morpeth
+  preview_order: 3
+  google_review_summary: "4.7 on Google"
   slug: nadon-thai-morpeth
   email: morpeth@nadonthai.co.uk
   phone: "01670 641431"
@@ -57,6 +59,9 @@
 
 - id: newcastle
   name: Newcastle
+  preview_order: 1
+  google_review_summary: "4.6 from 560+ Google reviews"
+  booking_url: "https://nadon-thai-newcastle-book.resos.com/booking"
   slug: nadon-thai-newcastle
   email: newcastle@nadonthai.co.uk
   phone: "0191 261 9768"
@@ -122,6 +127,9 @@
 
 - id: durham
   name: Durham
+  preview_order: 2
+  google_review_summary: "4.5 on Google"
+  booking_url: "https://nadon-thai-durham.resos.com/booking"
   slug: nadon-thai-durham
   email: durham@nadonthai.co.uk
   phone: "0191 374 1157"
