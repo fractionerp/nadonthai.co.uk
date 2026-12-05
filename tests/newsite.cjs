@@ -25,12 +25,10 @@ if (festiveBanner) {
   assert.equal((festiveBanner.match(/<a /g) || []).length, 1, 'There is one shared Christmas menu link');
   assert.match(festiveBanner, christmasPdf);
 }
-const signatureLinks = [...home.matchAll(/href="[^"]*\/nadon-thai-newcastle\/#(evening-[^"]+)"[^>]*>See the menu/g)].map(([, id]) => id);
-assert.deepEqual(signatureLinks, [
-  'evening-noodles-and-fried-rice-pad-thai-noodles',
-  'evening-curries-red-curry',
-  'evening-chef-s-specials-weeping-tiger'
-]);
+const signatures = home.match(/<section class="wrap section signatures"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(signatures);
+assert.equal((signatures.match(/class="signature-card"/g) || []).length, 3);
+assert.doesNotMatch(signatures, /<(a|button)\b/);
 assert.match(home, /Pad Thai<\/h3><span>From £15\.00/);
 assert.match(home, /Red curry<\/h3><span>From £14\.50/);
 assert.match(home, /Weeping tiger<\/h3><span>£21\.00/);
@@ -82,8 +80,6 @@ for (const location of ['newcastle', 'durham', 'morpeth']) {
     assert.match(lunchboxes, /href="tel:\d+">Call to collect/);
   }
 }
-const newcastle = read('nadon-thai-newcastle/index.html');
-for (const id of signatureLinks) assert.ok(newcastle.includes(`id="${id}"`), 'Signature points to a real dish');
 
 for (const service of Object.keys(menus.newcastle)) {
   const removeLocalLinks = markup => markup

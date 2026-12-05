@@ -5,7 +5,6 @@ for (const link of document.querySelectorAll('[data-picker]')) {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    picker.toggleAttribute('data-delivery-only', link.hasAttribute('data-delivery-only'));
     picker.showModal();
   });
 }

@@ -29,7 +29,7 @@
   <ul>
     {% for venue in venues %}
       {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
-      <li{% unless delivery %} class="collection-choice"{% endunless %}>
+      <li>
         {% if delivery %}
           <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span class="link-arrow" aria-hidden="true"></span></span></a>
         {% else %}

@@ -4,8 +4,6 @@
     {% for signature in site.data.signatures %}
       {% assign category = site.data.newsite_menus.evening.sections | where: 'title', signature.section | first %}
       {% assign dish = category.items | where: 'name', signature.dish | first %}
-      {% assign section_id = category.title | slugify %}
-      {% assign dish_id = dish.name | slugify %}
       {% assign name = signature.name | default: dish.name %}
       {% assign price = dish.price.city | default: dish.price %}
       {% if signature.option %}
@@ -24,10 +22,6 @@
           <p>{{ signature.description | default: dish.description }}</p>
           {% if signature.option %}<p class="signature-detail">Available with {{ choices | array_to_sentence_string: 'or' }}.</p>{% endif %}
           {% if signature.heat %}<p class="signature-detail">{{ signature.heat }}</p>{% endif %}
-          <div class="signature-actions">
-            <a href="{{ '/nadon-thai-newcastle/#evening-' | append: section_id | append: '-' | append: dish_id | relative_url }}">See the menu<span class="sr-only"> for {{ name }}</span></a>
-            <a href="#restaurants" data-picker="order-picker" data-delivery-only aria-haspopup="dialog">Order on Just Eat<span class="sr-only"> for {{ name }}</span></a>
-          </div>
         </div>
       </li>
     {% endfor %}

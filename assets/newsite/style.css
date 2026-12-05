@@ -38,11 +38,11 @@ a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 h1, h2, h3, h4, h5, p, dl { margin: 0; }
 h1, h2, h3, h4 { font: var(--heading-weight) 1em/1.04 var(--heading-font); }
-h1 { font-size: clamp(2.625rem, 5.4vw, 5.5rem); letter-spacing: -.035em; }
-h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); letter-spacing: -.025em; }
-h3 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); }
-h4 { font-size: clamp(1.45rem, 2.8vw, 1.875rem); }
-h5 { font-size: 1.125rem; line-height: 1.24; font-weight: 700; }
+h1 { font-size: clamp(2.375rem, 4.9vw, 5rem); letter-spacing: -.035em; }
+h2 { font-size: clamp(1.95rem, 3.65vw, 3.375rem); letter-spacing: -.025em; }
+h3 { font-size: clamp(1.45rem, 2.35vw, 2rem); }
+h4 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); }
+h5 { font-size: 1.0625rem; line-height: 1.24; font-weight: 700; }
 address { font-style: normal; }
 
 .wrap { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; }
@@ -95,7 +95,7 @@ address { font-style: normal; }
   padding: clamp(var(--space-12), 7vw, 7rem) var(--gutter);
 }
 .eyebrow { margin-bottom: var(--space-4); color: var(--bronze); font-size: .875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.lead { max-width: 31rem; margin-top: var(--space-6); font-size: clamp(1.125rem, 1.7vw, 1.375rem); }
+.lead { max-width: 31rem; margin-top: var(--space-6); font-size: clamp(1.0625rem, 1.55vw, 1.25rem); }
 .hero .actions { margin-top: var(--space-8); }
 .hero-photo { display: block; position: relative; min-height: 24rem; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -124,6 +124,7 @@ address { font-style: normal; }
 .google-review-link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; margin-top: var(--space-3); font-size: 1rem; }
 .google-review-link span { color: var(--bronze); }
 .signatures { padding-block: clamp(var(--space-8), 5vw, var(--space-16)); }
+.signatures h2 { font-size: clamp(1.7rem, 2.85vw, 2.625rem); }
 .signature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -137,19 +138,17 @@ address { font-style: normal; }
 .signature-placeholder { background: linear-gradient(145deg, #ede1ce, #ded0b8); }
 .signature-copy { display: flex; flex-direction: column; padding: var(--space-3) 0; }
 .signature-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
-.signature-heading h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.signature-heading h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
 .signature-heading span { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .signature-copy p { margin-block: var(--space-2); font-size: 1rem; }
 .signature-copy .signature-detail { margin-top: 0; color: var(--muted); font-size: .9375rem; }
-.signature-actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: auto; }
-.signature-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--bronze); font-size: .9375rem; font-weight: 600; }
 .festive-banner { background: var(--leaf); color: var(--paper); }
 .festive-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-8); padding-block: var(--space-6); }
-.festive-inner h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+.festive-inner h2 { font-size: clamp(1.5rem, 2.55vw, 2rem); }
 .festive-menu-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-4); color: var(--bronze); font-size: 1rem; }
 .location-hero .hero-copy { padding-block: clamp(var(--space-8), 5vw, var(--space-16)); }
-.location-hero h1 { max-width: 19ch; font-size: clamp(2.1rem, 3.65vw, 3.5rem); line-height: 1.06; }
+.location-hero h1 { max-width: 19ch; font-size: clamp(1.95rem, 3.3vw, 3.125rem); line-height: 1.06; }
 .location-hero .actions { margin-top: var(--space-3); }
 .location-hero .hero-menu-link { margin: 0; }
 
@@ -167,7 +166,7 @@ address { font-style: normal; }
   border-left: 3px solid var(--bronze);
   background: #efe4d1;
 }
-.lunchbox-promo h3 { font-size: 1.5rem; }
+.lunchbox-promo h3 { font-size: 1.375rem; }
 .lunchbox-promo p { margin-top: var(--space-1); font-size: 1rem; }
 .restaurant-card { border: 1px solid var(--line); background: #fff8ed; }
 .restaurant-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -186,7 +185,7 @@ address { font-style: normal; }
 .food-section { background: var(--ink); color: var(--paper); }
 .food-inner { display: grid; align-items: center; grid-template-columns: 1fr .85fr; gap: clamp(var(--space-8), 7vw, var(--space-24)); padding-block: clamp(var(--space-12), 7vw, var(--space-24)); }
 .food-inner img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.food-inner .lead { font-size: 1.125rem; }
+.food-inner .lead { font-size: 1.0625rem; }
 .menu-location-links { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 .menu-location-links a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--gold); font-weight: 600; }
 
@@ -219,7 +218,7 @@ address { font-style: normal; }
 }
 .location-picker::backdrop { background: #211c18b3; }
 .picker-heading, .location-picker li a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.picker-heading h2 { font-size: clamp(1.65rem, 4vw, 2.15rem); }
+.picker-heading h2 { font-size: clamp(1.55rem, 3.65vw, 2rem); }
 .picker-close {
   flex: 0 0 44px;
   width: 44px;
@@ -234,12 +233,11 @@ address { font-style: normal; }
 .location-picker li a { min-height: 52px; padding-block: var(--space-2); border-top: 1px solid var(--line); text-decoration: none; }
 .location-picker li a:hover span { text-decoration: underline; }
 .location-picker li a span { color: var(--bronze); font-size: 1rem; text-align: right; }
-.location-picker[data-delivery-only] .collection-choice { display: none; }
 
 .booking-section { padding-block: var(--space-8); background: #efe4d1; scroll-margin-top: var(--space-3); }
 .booking-inner { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: var(--space-6) var(--space-12); }
 .booking-inner p { margin-top: var(--space-2); }
-.booking-inner h2 { font-size: clamp(1.85rem, 3.5vw, 3rem); }
+.booking-inner h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
 .booking-frame { display: block; width: 100%; height: 40.625rem; border: 1px solid var(--line); background: #fff8ed; }
 .booking-request .form-control {
   display: block;
@@ -286,7 +284,7 @@ address { font-style: normal; }
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
   padding-inline: var(--space-1);
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 .menu-nav a:hover, .menu-nav a[aria-current] { border-bottom-color: var(--bronze); color: var(--ink); }
 .menu-nav a[aria-current], .section-nav a[aria-current] { font-weight: 700; }
@@ -388,12 +386,13 @@ address { font-style: normal; }
 
 @media (min-width: 900px) {
   :root { --wrap: 72rem; }
+  body { font-size: 1.0625rem; }
   .header-inner { min-height: 80px; }
   .section:not(.menu-section, .signatures) { padding-block: clamp(var(--space-12), 5vw, 5.25rem); }
   .home-hero { min-height: clamp(26.5rem, 60svh, 38rem); }
   .home-hero .hero-copy { padding-block: clamp(2.5rem, 4vw, var(--space-16)); }
-  .home-hero h1 { font-size: clamp(2.625rem, 5vw, 5rem); }
-  .home-hero .lead { margin-top: var(--space-4); font-size: clamp(1.125rem, 1.52vw, 1.3rem); }
+  .home-hero h1 { font-size: clamp(2.375rem, 4.5vw, 4.5rem); }
+  .home-hero .lead { margin-top: var(--space-4); font-size: clamp(1.0625rem, 1.4vw, 1.2rem); }
   .home-hero .actions { margin-top: var(--space-6); }
   .festive-inner { padding-block: var(--space-4); }
   .signatures { padding-block: clamp(var(--space-8), 3.75vw, 3.125rem); }
@@ -517,7 +516,7 @@ address { font-style: normal; }
 .visit-address strong { color: inherit; }
 
 .content-page { min-height: 48vh; }
-.content-page h1, .booking-inner h1 { font-size: clamp(2.15rem, 5vw, 3.75rem); }
+.content-page h1, .booking-inner h1 { font-size: clamp(2rem, 4.5vw, 3.375rem); }
 .content-page > p, .content-page > ul, .content-page .privacy-content { max-width: 75ch; }
 .content-page > :not(:first-child) { margin-top: var(--space-4); }
 .content-page > h2 { margin-top: var(--space-8); }
