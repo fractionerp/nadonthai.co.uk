@@ -133,7 +133,7 @@ address { font-style: normal; }
   list-style: none;
 }
 .signature-card { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; border-top: 1px solid var(--line); }
-.signature-photo { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e9dbc6; }
+.signature-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #e9dbc6; }
 .signature-placeholder { background: linear-gradient(145deg, #ede1ce, #ded0b8); }
 .signature-copy { display: flex; flex-direction: column; padding: var(--space-3) 0; }
 .signature-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }

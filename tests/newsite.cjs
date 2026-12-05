@@ -23,12 +23,16 @@ if (festiveBanner) {
 const signatureLinks = [...home.matchAll(/href="[^"]*\/newsite\/newcastle\/#(evening-[^"]+)"[^>]*>See the menu/g)].map(([, id]) => id);
 assert.deepEqual(signatureLinks, [
   'evening-noodles-and-fried-rice-pad-thai-noodles',
-  'evening-curries-massamun-curry',
+  'evening-curries-red-curry',
   'evening-chef-s-specials-weeping-tiger'
 ]);
 assert.match(home, /Pad Thai<\/h3><span>From £15\.00/);
-assert.match(home, /Massaman curry<\/h3><span>From £14\.50/);
+assert.match(home, /Red curry<\/h3><span>From £14\.50/);
 assert.match(home, /Weeping tiger<\/h3><span>£21\.00/);
+for (const photo of ['pad-thai.webp', 'red-curry.webp']) {
+  assert.ok(home.includes(`/assets/newsite/${photo}"`));
+  assert.ok(fs.statSync(path.join(root, 'assets/newsite', photo)).size < 100_000);
+}
 const menus = {};
 
 for (const location of ['newcastle', 'durham', 'morpeth']) {
