@@ -27,4 +27,17 @@ if (seasonalNotices.length) {
   for (const notice of seasonalNotices) notice.hidden = today > notice.dataset.visibleUntil;
 }
 
+const bookingFrame = document.querySelector('.booking-frame');
+if (bookingFrame) {
+  const bookingOrigin = new URL(bookingFrame.src).origin;
+  window.addEventListener('message', event => {
+    if (event.origin !== bookingOrigin || event.source !== bookingFrame.contentWindow) return;
+    const data = event.data;
+    if (data?.type !== 'WIDGET_RESIZE' || !Number.isFinite(data.height) || data.height <= 0) return;
+
+    // Resos reports the inner height. Include the frame's border in its box.
+    bookingFrame.style.height = `${Math.ceil(data.height) + bookingFrame.offsetHeight - bookingFrame.clientHeight}px`;
+  });
+}
+
 if (typeof GLightbox === 'function') GLightbox({ selector: '.gallery-lightbox' });
