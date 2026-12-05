@@ -31,7 +31,7 @@ All times are local UK time (Europe/London). Each restaurant serves lunch daily 
 
 - Address: {{ location.address.street }}, {{ location.address.city }}, {{ location.address.postcode }}, United Kingdom
 - Telephone: {{ location.phone }}
-- Email: {{ location.email }}
+- Email, including larger-group bookings: {{ location.email }}
 - [Restaurant and opening hours]({{ branch_url }}#visit)
 - [Google Maps](https://www.google.com/maps/place/?q=place_id:{{ location.place_id }})
 - [Menus with prices]({{ branch_url }}#menus)

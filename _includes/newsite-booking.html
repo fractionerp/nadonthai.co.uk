@@ -14,6 +14,7 @@
         {% else %}
           <p>Request a booking and we’ll reply to confirm. For a table today, call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a>.</p>
         {% endif %}
+        <p>For larger groups, email <a href="mailto:{{ venue.email }}">{{ venue.email }}</a>.</p>
       </div>
       {% if venue.booking_url %}
         <iframe class="booking-frame" src="{{ venue.booking_url | replace: '/booking', '/widget/booking' }}?lang=en&amp;consent_analytics=false&amp;consent_ads=false" title="Book a table at Nadon Thai {{ venue.name }} with resOS" loading="lazy" allow="payment"></iframe>

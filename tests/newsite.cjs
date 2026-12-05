@@ -56,6 +56,9 @@ for (const [index, location] of ['newcastle', 'durham', 'morpeth'].entries()) {
   assert.match(page, /href="https:\/\/search\.google\.com\/local\/reviews\?placeid=ChIJ/);
   assert.doesNotMatch(page, /data-picker="order-picker"/);
   assert.match(page, /id="book"/);
+  for (const bookingPage of [page, read('book-a-table-' + location + '/index.html')]) {
+    assert.ok(bookingPage.includes(`For larger groups, email <a href="mailto:${location}@nadonthai.co.uk">`));
+  }
   assert.doesNotMatch(page, /\/book-a-table-(morpeth|newcastle|durham)\//);
   if (location === 'morpeth') {
     assert.match(page, /href="tel:01670641431">Order<\/a>/);
