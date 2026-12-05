@@ -24,6 +24,7 @@ const christmasPdf = /\/assets\/menus\/christmas-menu\.pdf[^"]*"/;
 if (festiveBanner) {
   assert.equal((festiveBanner.match(/<a /g) || []).length, 1, 'There is one shared Christmas menu link');
   assert.match(festiveBanner, christmasPdf);
+  assert.match(festiveBanner, /target="_blank" rel="noopener"/);
 }
 const signatures = home.match(/<section class="wrap section signatures"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.ok(signatures);
@@ -88,6 +89,7 @@ for (const [index, location] of ['newcastle', 'durham', 'morpeth'].entries()) {
   );
   assert.deepEqual(Object.keys(menus[location]), ['evening', 'lunch', 'takeaway', 'happy-hour', 'childrens', 'dessert', 'christmas']);
   assert.match(menus[location].christmas, christmasPdf);
+  assert.match(menus[location].christmas, /target="_blank" rel="noopener"/);
   const lunchboxes = menus[location].takeaway.match(/<section class="dish-section" id="takeaway-lunchboxes"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(lunchboxes, 'Lunchboxes are listed under Takeaway');
   assert.match(lunchboxes, /Pad Thai with vegetables and tofu<\/h4><span>£8\.50/);
@@ -124,12 +126,19 @@ assert.ok(!fs.existsSync(path.join(root, '_brand')));
 
 const sitemap = read('sitemap.xml');
 const canonicalRoot = home.match(/<link rel="canonical" href="([^"]+)"/)[1];
+const titles = new Set();
+const descriptions = new Set();
 for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   const relative = url.slice(canonicalRoot.length);
   const html = read(relative + 'index.html');
   assert.match(html, /class="site-header"/, relative);
   assert.match(html, /class="site-footer"/, relative);
-  assert.match(html, /name="description" content="[^"]+"/, relative);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title?.includes('Nadon Thai') && !titles.has(title), relative);
+  assert.ok(description && !descriptions.has(description), relative);
+  titles.add(title);
+  descriptions.add(description);
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), relative);
   assert.doesNotMatch(html, /noindex|Liquid error/, relative);
 }

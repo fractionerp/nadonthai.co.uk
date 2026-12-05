@@ -4,7 +4,7 @@
   <summary><span class="service-name">{{ menu.title }} menu</span></summary>
   <div class="service-body">
     {% if include.source_file %}
-      <a class="print-menu" href="{{ include.source_file.file | prepend: '/' | relative_url }}" aria-label="{{ menu.title }} menu PDF">Menu PDF</a>
+      <a class="print-menu" href="{{ include.source_file.file | prepend: '/' | relative_url }}"{% if include.menu_id == 'christmas' %} target="_blank" rel="noopener"{% endif %} aria-label="{{ menu.title }} menu PDF{% if include.menu_id == 'christmas' %} (opens in a new tab){% endif %}">Menu PDF</a>
     {% endif %}
     {% if menu.note %}<p class="menu-description">{{ menu.note }}</p>{% endif %}
     {% if menu.options %}

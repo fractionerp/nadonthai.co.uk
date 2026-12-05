@@ -4,6 +4,7 @@ title: "Nadon Thai | Thai Restaurants in Newcastle, Durham and Morpeth"
 description: Family-run Thai restaurants in Newcastle, Durham and Morpeth. Browse local menus, book a table or order your favourite Thai dishes for delivery or collection.
 image: /assets/newsite/home-hero.webp
 permalink: /
+last_modified_at: 2026-12-05
 ---
 {% assign venues = site.data.locations | sort: 'preview_order' %}
 {% assign festive = site.data.festive %}
@@ -32,7 +33,7 @@ permalink: /
   <section class="festive-banner" aria-labelledby="festive-title" data-visible-until="{{ festive.menu_until }}">
     <div class="wrap festive-inner">
       <h2 id="festive-title">Book Christmas at Nadon Thai</h2>
-      <a class="festive-menu-link" href="{{ christmas_menu.file | prepend: '/' | relative_url }}">View Christmas menu (PDF)</a>
+      <a class="festive-menu-link" href="{{ christmas_menu.file | prepend: '/' | relative_url }}" target="_blank" rel="noopener">View Christmas menu (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </section>
   {% endif %}

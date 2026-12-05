@@ -9,6 +9,9 @@
 {% endif %}
 {% assign venues = site.data.locations | sort: 'preview_order' %}
 {% assign page_title = page.title | default: site.title | replace: '&amp;', '&' %}
+{% unless page_title contains 'Nadon Thai' %}
+  {% assign page_title = page_title | append: ' | Nadon Thai' %}
+{% endunless %}
 {% assign description = page.description | default: site.description %}
 {% assign social_image = page.image | default: '/assets/newsite/home-hero.webp' %}
 {% assign menu_href = '/menu/' | relative_url %}
