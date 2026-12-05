@@ -14,7 +14,7 @@
   margin-bottom: 10px;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: var(--text-caption);
   font-weight: 600;
 }
 .special-offers-label::after {
@@ -41,7 +41,7 @@
   background: #fff;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: var(--text-control);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .special-offers-form .input::placeholder {
@@ -63,7 +63,7 @@
   background: #cda45e;
   color: #0c0b09;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: var(--text-control);
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -85,7 +85,7 @@
   display: none;
   margin-top: 8px;
   color: #a52828;
-  font-size: 13px;
+  font-size: var(--text-caption);
 }
 .special-offers-form .sib-entry_errored .entry__error {
   display: block;
@@ -100,7 +100,7 @@
   border: 1px solid;
   border-radius: 4px;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--text-caption);
   line-height: 1.5;
 }
 .special-offers-message.sib-form-message-panel--active {
@@ -134,7 +134,7 @@
   max-width: 540px;
   margin: 18px auto 0;
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--text-caption);
   line-height: 1.6;
 }
 .special-offers-privacy a {

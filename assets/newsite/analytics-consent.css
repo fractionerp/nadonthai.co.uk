@@ -25,12 +25,12 @@
 
 .analytics-consent h2 {
   margin: 0 0 8px;
-  font-size: 20px;
+  font-size: var(--text-subheading);
 }
 
 .analytics-consent p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-caption);
   line-height: 1.6;
 }
 

@@ -56,7 +56,7 @@
     <script src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" data-measurement-id="{{ site.google_analytics }}" data-baseurl="{{ site.baseurl }}" defer></script>
   {% endif %}
   {% if page.has_special_offers_form %}
-    <link rel="stylesheet" href="{{ '/assets/newsite/special-offers.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/newsite/special-offers.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   {% endif %}
   {% if page.show_gallery %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/css/glightbox.min.css">
