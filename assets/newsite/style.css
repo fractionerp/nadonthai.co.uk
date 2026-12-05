@@ -371,6 +371,21 @@ address { font-style: normal; }
   .menu-selects select:disabled { border-color: var(--line); color: var(--muted); opacity: 1; }
 }
 
+@media (min-width: 900px) {
+  :root { --wrap: 72rem; }
+  .header-inner { min-height: 80px; }
+  .section:not(.menu-section, .signatures) { padding-block: clamp(var(--space-12), 5vw, 5.25rem); }
+  .home-hero { min-height: clamp(26.5rem, 60svh, 38rem); }
+  .home-hero .hero-copy { padding-block: clamp(2.5rem, 4vw, var(--space-16)); }
+  .home-hero h1 { font-size: clamp(2.625rem, 5vw, 5rem); }
+  .home-hero .lead { margin-top: var(--space-4); font-size: clamp(1.125rem, 1.52vw, 1.3rem); }
+  .home-hero .actions { margin-top: var(--space-6); }
+  .festive-inner { padding-block: var(--space-4); }
+  .signatures { padding-block: clamp(var(--space-8), 3.75vw, 3.125rem); }
+  .signature-grid { margin-top: var(--space-4); }
+  .location-hero .hero-copy { padding-block: clamp(var(--space-8), 4.4vw, 3.5rem); }
+}
+
 @media (max-width: 880px) {
   .restaurant-grid { gap: var(--space-3); }
   .card-copy { padding: var(--space-4); }

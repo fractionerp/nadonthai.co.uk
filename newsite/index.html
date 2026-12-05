@@ -53,7 +53,7 @@ sitemap: false
           </a>
           <div class="card-copy">
             <h3><a href="{{ venue_url | relative_url }}">{{ venue.name }}</a></h3>
-            <address>{{ venue.address.street }}, {{ venue.address.city }}, {{ venue.address.postcode }}</address>
+            <address>{{ venue.address.street }}, {{ venue.name }}, {{ venue.address.postcode }}</address>
             <p><a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a></p>
             {% include newsite-hours.html venue=venue %}
             <div class="actions">

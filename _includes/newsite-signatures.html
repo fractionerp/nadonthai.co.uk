@@ -11,6 +11,7 @@
       {% if signature.option %}
         {% assign option = category.options | where: 'name', signature.option | first %}
         {% assign price = option.price.city | default: option.price | prepend: 'From ' %}
+        {% assign choices = category.options | map: 'name' | join: ' or ' | downcase | split: ' or ' %}
       {% endif %}
       <li class="signature-card">
         {% if signature.photo %}
@@ -21,7 +22,7 @@
         <div class="signature-copy">
           <div class="signature-heading"><h3>{{ name }}</h3><span>{{ price }}</span></div>
           <p>{{ signature.description | default: dish.description }}</p>
-          {% if signature.option %}<p class="signature-detail">{{ signature.option }} available</p>{% endif %}
+          {% if signature.option %}<p class="signature-detail">Available with {{ choices | array_to_sentence_string: 'or' }}.</p>{% endif %}
           {% if signature.heat %}<p class="signature-detail">{{ signature.heat }}</p>{% endif %}
           <div class="signature-actions">
             <a href="{{ '/newsite/newcastle/#evening-' | append: section_id | append: '-' | append: dish_id | relative_url }}">See the menu<span class="sr-only"> for {{ name }}</span></a>

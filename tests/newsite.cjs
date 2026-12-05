@@ -29,7 +29,7 @@ assert.deepEqual(signatureLinks, [
 assert.match(home, /Pad Thai<\/h3><span>From £15\.00/);
 assert.match(home, /Red curry<\/h3><span>From £14\.50/);
 assert.match(home, /Weeping tiger<\/h3><span>£21\.00/);
-for (const photo of ['pad-thai.webp', 'red-curry.webp']) {
+for (const photo of ['pad-thai.webp', 'red-curry.webp', 'weeping-tiger.webp']) {
   assert.ok(home.includes(`/assets/newsite/${photo}"`));
   assert.ok(fs.statSync(path.join(root, 'assets/newsite', photo)).size < 100_000);
 }
