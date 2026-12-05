@@ -20,22 +20,22 @@
       </ul>
     </dialog>
   {% endfor %}
+  <dialog id="order-picker" class="location-picker" aria-labelledby="order-picker-title">
+    <div class="picker-heading">
+      <h2 id="order-picker-title">Order takeaway</h2>
+      <form method="dialog"><button class="picker-close" aria-label="Close ordering picker">×</button></form>
+    </div>
+    <ul>
+      {% for venue in venues %}
+        {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
+        <li>
+          {% if delivery %}
+            <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span class="link-arrow" aria-hidden="true"></span></span></a>
+          {% else %}
+            <a href="tel:{{ venue.phone_link }}"><strong>{{ venue.name }}</strong><span>Call to order for collection</span></a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </dialog>
 {% endunless %}
-<dialog id="order-picker" class="location-picker" aria-labelledby="order-picker-title">
-  <div class="picker-heading">
-    <h2 id="order-picker-title">Order takeaway</h2>
-    <form method="dialog"><button class="picker-close" aria-label="Close ordering picker">×</button></form>
-  </div>
-  <ul>
-    {% for venue in venues %}
-      {% assign delivery = venue.delivery_links | where: 'name', 'Just Eat' | first %}
-      <li>
-        {% if delivery %}
-          <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span class="link-arrow" aria-hidden="true"></span></span></a>
-        {% else %}
-          <a href="tel:{{ venue.phone_link }}"><strong>{{ venue.name }}</strong><span>Call to order for collection</span></a>
-        {% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-</dialog>

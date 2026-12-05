@@ -11,6 +11,10 @@ layout: newsite
 {% assign festive_hours = site.data.festive[group] %}
 {% assign festive_end = festive_hours | last %}
 {% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign desktop_hero = '/assets/newsite/' | append: venue.id | append: '-hero.webp' %}
+{% assign mobile_hero = '/assets/newsite/' | append: venue.id | append: '-card.webp' %}
+{% assign fallback_hero = '/assets/img/large/' | append: venue.image_file %}
+{% assign hero_alt = 'The dining room at Nadon Thai ' | append: venue.name %}
 
 <main id="main">
   <section class="hero location-hero">
@@ -30,10 +34,12 @@ layout: newsite
       </div>
     </div>
     <picture class="hero-photo">
-      <source media="(max-width: 640px)" type="image/webp" srcset="{{ '/assets/newsite/' | append: venue.id | append: '-card.webp' | relative_url }}">
-      <source media="(max-width: 640px)" srcset="{{ '/assets/img/medium/' | append: venue.image_file | relative_url }}">
-      <source type="image/webp" srcset="{{ '/assets/newsite/' | append: venue.id | append: '-hero.webp' | relative_url }}">
-      <img src="{{ '/assets/img/large/' | append: venue.image_file | relative_url }}" width="1200" height="{% if venue.id == 'durham' %}720{% else %}795{% endif %}" fetchpriority="high" alt="The dining room at Nadon Thai {{ venue.name }}">
+      <source media="(max-width: 640px)" type="image/webp" srcset="{{ venue.hero.mobile | default: mobile_hero | relative_url }}">
+      {% unless venue.hero.fallback %}
+        <source media="(max-width: 640px)" srcset="{{ '/assets/img/medium/' | append: venue.image_file | relative_url }}">
+      {% endunless %}
+      <source type="image/webp" srcset="{{ venue.hero.desktop | default: desktop_hero | relative_url }}">
+      <img src="{{ venue.hero.fallback | default: fallback_hero | relative_url }}" fetchpriority="high" alt="{{ venue.hero.alt | default: hero_alt | escape }}">
     </picture>
   </section>
 
@@ -42,6 +48,14 @@ layout: newsite
       <a class="visit-address" href="https://www.google.com/maps/search/?api=1&amp;query={{ directions }}&amp;query_place_id={{ venue.place_id }}"><strong>{{ venue.address.street }}</strong> <span>{{ venue.address.city }}, {{ venue.address.postcode }}</span> <span class="link-arrow" aria-hidden="true"></span></a>
       <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a>
       <a href="#visit">Opening hours</a>
+      {% if venue.delivery_links.size > 1 %}
+        <div class="visit-delivery">
+          <span>Also on</span>
+          {% for provider in venue.delivery_links %}
+            {% unless provider.name == 'Just Eat' %}<a href="{{ provider.url | escape }}">{{ provider.name }}</a>{% endunless %}
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
   </div>
 

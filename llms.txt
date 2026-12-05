@@ -39,6 +39,11 @@ All times are local UK time (Europe/London). Each restaurant serves lunch daily 
 - [Book {{ location.name }}]({{ branch_url }}#book): {% if location.booking_url %}Reserve through this restaurant’s resOS widget.{% else %}Submit a booking request and wait for confirmation.{% endif %}
 {% if delivery -%}
 - [Order delivery on Just Eat]({{ delivery.url }}): Takeaway and lunchboxes. Call {{ location.phone }} to order for collection.
+{% for provider in location.delivery_links -%}
+{% unless provider.name == 'Just Eat' -%}
+- [Order on {{ provider.name }}]({{ provider.url }}): Another delivery option for this restaurant.
+{% endunless -%}
+{% endfor -%}
 {% else -%}
 - Takeaway is collection only. Call {{ location.phone }} to order.
 {% endif -%}

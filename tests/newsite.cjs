@@ -14,7 +14,7 @@ assert.match(home, /<dialog id="book-picker"/);
 assert.match(home, /<dialog id="menus-picker"/);
 assert.match(home, /<dialog id="takeaway-lunchboxes-picker"/);
 assert.match(home, /12:00–14:30\. Collection from £8\.50\./);
-for (const image of ['home-hero.webp', 'home-hero-mobile.webp']) {
+for (const image of ['home-hero.webp', 'home-hero-mobile.webp', 'newcastle-pad-thai.webp', 'newcastle-pad-thai-mobile.webp', 'newcastle-pad-thai.jpg']) {
   assert.ok(fs.statSync(path.join(root, 'assets/newsite', image)).size < 200_000);
 }
 assert.doesNotMatch(home, /Preview heading font/);
@@ -37,8 +37,10 @@ for (const photo of ['pad-thai.webp', 'red-curry.webp', 'weeping-tiger.webp']) {
   assert.ok(fs.statSync(path.join(root, 'assets/newsite', photo)).size < 100_000);
 }
 const menus = {};
+const reviews = { newcastle: '4.6 from 560', durham: '4.5 from 621', morpeth: '4.7 from 357' };
+const cards = [...home.matchAll(/<article class="restaurant-card">([\s\S]*?)<\/article>/g)];
 
-for (const location of ['newcastle', 'durham', 'morpeth']) {
+for (const [index, location] of ['newcastle', 'durham', 'morpeth'].entries()) {
   assert.match(home, new RegExp('/nadon-thai-' + location + '/#menus'));
   assert.match(home, new RegExp('/nadon-thai-' + location + '/#book'));
   assert.match(home, new RegExp('/nadon-thai-' + location + '/#takeaway-lunchboxes'));
@@ -50,14 +52,29 @@ for (const location of ['newcastle', 'durham', 'morpeth']) {
   assert.match(page, /<meta property="og:image"/);
   assert.match(page, /<meta name="twitter:image"/);
   assert.match(page, /aria-label="Read Google reviews for Nadon Thai /);
+  assert.ok(page.includes(reviews[location] + ' Google reviews'));
+  assert.match(page, /href="https:\/\/search\.google\.com\/local\/reviews\?placeid=ChIJ/);
+  assert.doesNotMatch(page, /data-picker="order-picker"/);
   assert.match(page, /id="book"/);
   assert.doesNotMatch(page, /\/book-a-table-(morpeth|newcastle|durham)\//);
   if (location === 'morpeth') {
+    assert.match(page, /href="tel:01670641431">Order<\/a>/);
     assert.match(page, /<form action="https:\/\/formspree.io\//);
     assert.match(page, /href="tel:01670641431">Call to order for collection/);
+    assert.match(cards[index][1], /class="button secondary card-order" href="tel:01670641431"/);
+    assert.doesNotMatch(page, /class="visit-delivery"/);
   } else {
+    assert.match(page, /href="https:\/\/www\.just-eat\.co\.uk\/rest[^"]+">Order<\/a>/);
     assert.match(page, /<iframe class="booking-frame" src="https:\/\/[^"]+\.resos\.com\/widget\/booking\?lang=en&amp;consent_analytics=false&amp;consent_ads=false"/);
     assert.match(page, /href="https:\/\/www.just-eat.co.uk\/[^"]+">Order on Just Eat/);
+    assert.match(page, /href="https:\/\/deliveroo\.co\.uk\/menu\/[^"]+">Deliveroo/);
+    assert.match(page, /href="https:\/\/www\.ubereats\.com\/gb\/store\/[^"]+">Uber Eats/);
+    assert.match(cards[index][1], /class="button secondary card-order" href="https:\/\/www\.just-eat\.co\.uk\//);
+  }
+  assert.ok(cards[index][1].includes('/nadon-thai-' + location + '/#menus'));
+  if (location === 'newcastle') {
+    assert.match(page, /og:image" content="[^"]+\/newcastle-pad-thai\.webp"/);
+    assert.match(page, /type="image\/webp" srcset="[^"]+\/newcastle-pad-thai-mobile\.webp"/);
   }
   assert.match(page, new RegExp('/assets/menus/menu-' + location + '-takeaway.pdf'));
   assert.match(page, /\/assets\/menus\/menu-allergies\.pdf/);
@@ -120,6 +137,7 @@ for (const [source, destination] of [
     ['newsite/' + branch + '.html', 'nadon-thai-' + branch + '/'],
     ['nadon-thai-' + branch + '.html', 'nadon-thai-' + branch + '/'],
     ['location-' + branch + '/index.html', 'nadon-thai-' + branch + '/'],
+    [branch + '/index.html', 'nadon-thai-' + branch + '/'],
     ['book-a-table-' + branch + '.html', 'book-a-table-' + branch + '/']
   ])
 ]) {

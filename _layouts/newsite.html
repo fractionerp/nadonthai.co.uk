@@ -13,8 +13,15 @@
 {% assign social_image = page.image | default: '/assets/newsite/home-hero.webp' %}
 {% assign menu_href = '/menu/' | relative_url %}
 {% assign book_href = '/book-a-table/' | relative_url %}
+{% assign order_href = '/#takeaway' | relative_url %}
 {% if restaurant %}
   {% assign social_image = '/assets/newsite/' | append: restaurant.id | append: '-hero.webp' %}
+  {% assign social_image = restaurant.hero.desktop | default: social_image %}
+  {% assign mobile_hero = '/assets/newsite/' | append: restaurant.id | append: '-card.webp' %}
+  {% assign mobile_hero = restaurant.hero.mobile | default: mobile_hero %}
+  {% assign delivery = restaurant.delivery_links | where: 'name', 'Just Eat' | first %}
+  {% assign collection = 'tel:' | append: restaurant.phone_link %}
+  {% assign order_href = delivery.url | default: collection %}
   {% if location_page %}
     {% assign menu_href = '#menus' %}
     {% assign book_href = '#book' %}
@@ -47,7 +54,7 @@
     <link rel="preload" as="image" type="image/webp" href="{{ '/assets/newsite/home-hero-mobile.webp' | relative_url }}" media="(max-width: 640px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/webp" href="{{ '/assets/newsite/home-hero.webp' | relative_url }}" media="(min-width: 641px)" fetchpriority="high">
   {% elsif location_page %}
-    <link rel="preload" as="image" type="image/webp" href="{{ '/assets/newsite/' | append: restaurant.id | append: '-card.webp' | relative_url }}" media="(max-width: 640px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="{{ mobile_hero | relative_url }}" media="(max-width: 640px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/webp" href="{{ social_image | relative_url }}" media="(min-width: 641px)" fetchpriority="high">
   {% endif %}
   <link rel="stylesheet" href="{{ '/assets/newsite/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
@@ -82,7 +89,7 @@
       </nav>
       <div class="header-actions">
         <a class="button primary" href="{{ book_href }}"{% unless restaurant %} data-picker="book-picker" aria-haspopup="dialog"{% endunless %}>Book</a>
-        <a class="button secondary" href="{{ '/#takeaway' | relative_url }}" data-picker="order-picker" aria-haspopup="dialog">Order</a>
+        <a class="button secondary" href="{{ order_href | escape }}"{% unless restaurant %} data-picker="order-picker" aria-haspopup="dialog"{% endunless %}>Order</a>
         <a class="button header-menu" href="{{ menu_href }}"{% unless restaurant %} data-picker="menus-picker" aria-haspopup="dialog"{% endunless %}>Menu</a>
         <details class="mobile-nav">
           <summary aria-label="Site navigation"><span aria-hidden="true"></span></summary>

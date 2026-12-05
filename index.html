@@ -57,6 +57,15 @@ permalink: /
           </a>
           <div class="card-copy">
             <h3><a href="{{ venue_url | relative_url }}">{{ venue.name }}</a></h3>
+            <div class="card-actions">
+              <a class="button primary" href="{{ venue_url | append: '#book' | relative_url }}">Book a table<span class="sr-only"> in {{ venue.name }}</span></a>
+              <a class="button secondary" href="{{ venue_url | append: '#menus' | relative_url }}">View menus<span class="sr-only"> for {{ venue.name }}</span></a>
+              {% if delivery %}
+                <a class="button secondary card-order" href="{{ delivery.url | escape }}">Order on Just Eat<span class="sr-only"> from {{ venue.name }}</span></a>
+              {% else %}
+                <a class="button secondary card-order" href="tel:{{ venue.phone_link }}">Call to order for collection<span class="sr-only"> in {{ venue.name }}</span></a>
+              {% endif %}
+            </div>
             <address>
               <a href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query }}&amp;query_place_id={{ venue.place_id }}">
                 {{ venue.address.street }}, {{ venue.name }}, {{ venue.address.postcode }}<span class="sr-only"> on Google Maps</span>
@@ -64,17 +73,6 @@ permalink: /
             </address>
             <p><a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a></p>
             {% include newsite-hours.html venue=venue %}
-            <div class="actions">
-              <a class="button primary" href="{{ venue_url | append: '#book' | relative_url }}">Book a table<span class="sr-only"> in {{ venue.name }}</span></a>
-              {% if delivery %}
-                <a class="button secondary" href="{{ delivery.url }}">Order on Just Eat<span class="sr-only"> from {{ venue.name }}</span></a>
-              {% else %}
-                <a class="button secondary" href="tel:{{ venue.phone_link }}">Call to order<span class="sr-only"> for collection in {{ venue.name }}</span></a>
-              {% endif %}
-            </div>
-            <div class="actions">
-              <a href="{{ venue_url | append: '#menus' | relative_url }}">View menus<span class="sr-only"> for {{ venue.name }}</span></a>
-            </div>
           </div>
         </article>
       {% endfor %}

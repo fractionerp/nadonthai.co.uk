@@ -2,7 +2,7 @@
 - id: morpeth
   name: Morpeth
   preview_order: 3
-  google_review_summary: "4.7 on Google"
+  google_review_summary: "4.7 from 357 Google reviews"
   slug: nadon-thai-morpeth
   email: morpeth@nadonthai.co.uk
   phone: "01670 641431"
@@ -60,7 +60,7 @@
 - id: newcastle
   name: Newcastle
   preview_order: 1
-  google_review_summary: "4.6 from 560+ Google reviews"
+  google_review_summary: "4.6 from 560 Google reviews"
   booking_url: "https://nadon-thai-newcastle-book.resos.com/booking"
   slug: nadon-thai-newcastle
   email: newcastle@nadonthai.co.uk
@@ -83,6 +83,11 @@
   description: "Family-run Thai restaurant on Mosley Street in Newcastle city centre, serving freshly prepared traditional dishes for lunch and dinner."
   image: "assets/img/newcastle.JPG"
   image_file: "newcastle.JPG"
+  hero:
+    desktop: "/assets/newsite/newcastle-pad-thai.webp"
+    mobile: "/assets/newsite/newcastle-pad-thai-mobile.webp"
+    fallback: "/assets/newsite/newcastle-pad-thai.jpg"
+    alt: "Pad Thai with lime, bean sprouts and a carved vegetable garnish"
   hours:
     lunch: "12.00 - 14.30"
     dinner: "17:00 - 21:30 (Sunday - Thursday)"
@@ -93,7 +98,7 @@
       preferred: true
     - name: "Deliveroo"
       url: "https://deliveroo.co.uk/menu/newcastle/newcastle-city-centre/nadon-thai-newcastle"
-    - name: "Uber"
+    - name: "Uber Eats"
       url: "https://www.ubereats.com/gb/store/nadon-thai-newcastle/fpz3mTBlT068HZ4Z9o8PJA?diningMode=DELIVERY"
   menus:
     - name: "Christmas Menu"
@@ -128,7 +133,7 @@
 - id: durham
   name: Durham
   preview_order: 2
-  google_review_summary: "4.5 on Google"
+  google_review_summary: "4.5 from 621 Google reviews"
   booking_url: "https://nadon-thai-durham.resos.com/booking"
   slug: nadon-thai-durham
   email: durham@nadonthai.co.uk
@@ -160,9 +165,9 @@
       url: "https://www.just-eat.co.uk/restaurants-nadon-thai---durham-gilesgate/menu"
       preferred: true
     - name: "Deliveroo"
-      url: "https://deliveroo.co.uk/"
-    - name: "Uber"
-      url: "https://www.ubereats.com/"
+      url: "https://deliveroo.co.uk/menu/durham/durham/nadon-thai"
+    - name: "Uber Eats"
+      url: "https://www.ubereats.com/gb/store/nadon-thai/-qMOh_FDSpW1f8Sz2RXD_g?diningMode=DELIVERY"
   menus:
     - name: "Christmas Menu"
       file: "assets/menus/christmas-menu.pdf?v=20261125"
