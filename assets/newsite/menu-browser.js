@@ -1,0 +1,101 @@
+(() => {
+  const browser = document.getElementById('menu-browser');
+  const controls = browser.querySelector('.menu-controls');
+  const categoryNav = controls.querySelector('.menu-category-nav');
+  const menuSelect = document.getElementById('menu-type-select');
+  const categorySelect = document.getElementById('menu-category-select');
+  const status = controls.querySelector('[role="status"]');
+  const selections = new Map();
+  let active;
+
+  const menus = Array.from(controls.querySelectorAll('.menu-nav a'), link => {
+    const panel = document.getElementById(link.hash.slice(1));
+    const nav = panel.querySelector('.section-nav');
+    const sections = Array.from(panel.querySelectorAll('.dish-section'));
+    const menu = { panel, sections, nav, link };
+
+    menuSelect.add(new Option(link.textContent, panel.id));
+    selections.set(panel.id, { menu, section: sections[0] });
+    for (const section of sections) selections.set(section.id, { menu, section });
+    if (nav) categoryNav.append(nav);
+    return menu;
+  });
+
+  function setCurrent(link, current) {
+    if (current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+
+  function show(selection) {
+    const { menu, section } = selection;
+    if (active?.menu !== menu) {
+      for (const option of menus) {
+        option.panel.hidden = option !== menu;
+        if (option.nav) option.nav.hidden = option !== menu;
+        setCurrent(option.link, option === menu);
+      }
+
+      menu.panel.open = true;
+      menuSelect.value = menu.panel.id;
+      categorySelect.replaceChildren(...menu.sections.map(category => (
+        new Option(category.querySelector('h4').textContent, category.id)
+      )));
+      categorySelect.disabled = menu.sections.length === 1;
+    }
+
+    for (const category of menu.sections) category.hidden = category !== section;
+    for (const link of menu.nav?.querySelectorAll('a') ?? []) {
+      setCurrent(link, link.hash === '#' + section.id);
+    }
+
+    categorySelect.value = section.id;
+    if (active && active.section !== section) {
+      status.textContent = menu.link.textContent + ' menu, ' + categorySelect.selectedOptions[0].textContent;
+    }
+    active = selection;
+  }
+
+  function navigate(id, fromOutside = false) {
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    show(selections.get(id));
+    if (fromOutside || browser.getBoundingClientRect().top < 0) browser.scrollIntoView();
+    if (fromOutside) active.menu.panel.querySelector('.service-title').focus({ preventScroll: true });
+  }
+
+  const defaultSelection = selections.get(menus[0].panel.id);
+  const initialSelection = selections.get(location.hash.slice(1));
+  show(initialSelection ?? defaultSelection);
+  browser.classList.add('is-enhanced');
+  controls.querySelector('.menu-selects').hidden = false;
+
+  // Keep the content of a direct link visible below the sticky controls.
+  function updateScrollMargin() {
+    browser.style.setProperty('--menu-controls-height', controls.offsetHeight + 'px');
+  }
+  updateScrollMargin();
+  new ResizeObserver(updateScrollMargin).observe(controls);
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    const id = link?.hash.slice(1);
+    if (!selections.has(id)) return;
+
+    event.preventDefault();
+    navigate(id, !browser.contains(link));
+  });
+
+  for (const select of [menuSelect, categorySelect]) {
+    select.addEventListener('change', () => navigate(select.value));
+  }
+
+  window.addEventListener('hashchange', () => {
+    const selection = selections.get(location.hash.slice(1));
+    if (selection) {
+      show(selection);
+      browser.scrollIntoView();
+    } else if (!location.hash || location.hash === '#menus') {
+      show(defaultSelection);
+    }
+  });
+})();

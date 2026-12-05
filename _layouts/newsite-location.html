@@ -37,30 +37,43 @@ layout: newsite
   </div>
 
   <section class="wrap section menu-section" id="menus" aria-labelledby="menus-title">
-    <div class="section-intro">
-      <h2 id="menus-title">{{ venue.name }} menus</h2>
-      <p>Choose a menu to browse dishes, options and prices.</p>
-    </div>
-    <nav class="menu-nav" aria-label="{{ venue.name }} menu types">
-      {% for menu_id in menu_ids %}
-        {% assign menu = site.data.newsite_menus[menu_id] %}
-        {% if menu_id == 'lunch' %}{% assign menu = menu[group] %}{% endif %}
-        <a href="#menu-{{ menu_id }}">{{ menu.title }}</a>
-      {% endfor %}
-    </nav>
+    <h2 id="menus-title">Menus</h2>
     {% assign allergy_pdf = venue.menus | where: 'name', 'Allergies' | first %}
     <aside class="allergy-note">
       <strong>Food allergies or dietary needs?</strong>
       Please speak to our team before ordering. We use peanuts and cashews in our kitchen.
       <a href="{{ allergy_pdf.file | prepend: '/' | relative_url }}">Allergy information (PDF)</a>
     </aside>
-    {% for menu_id in menu_ids %}
-      {% assign menu = site.data.newsite_menus[menu_id] %}
-      {% if menu_id == 'lunch' %}{% assign menu = menu[group] %}{% endif %}
-      {% assign file_label = file_labels[forloop.index0] %}
-      {% assign source_file = venue.menus | where: 'name', file_label | first %}
-      {% include newsite-menu.html menu=menu menu_id=menu_id group=group source_file=source_file %}
-    {% endfor %}
+    <div class="menu-browser" id="menu-browser">
+      <div class="menu-controls">
+        <nav class="menu-nav" aria-label="{{ venue.name }} menu types">
+          {% for menu_id in menu_ids %}
+            {% assign menu = site.data.newsite_menus[menu_id] %}
+            {% if menu_id == 'lunch' %}{% assign menu = menu[group] %}{% endif %}
+            <a href="#menu-{{ menu_id }}">{{ menu.title }}</a>
+          {% endfor %}
+        </nav>
+        <div class="menu-category-nav"></div>
+        <div class="menu-selects" hidden>
+          <div>
+            <label for="menu-type-select">Menu</label>
+            <select id="menu-type-select"></select>
+          </div>
+          <div>
+            <label for="menu-category-select">Section</label>
+            <select id="menu-category-select"></select>
+          </div>
+        </div>
+        <p class="sr-only" role="status"></p>
+      </div>
+      {% for menu_id in menu_ids %}
+        {% assign menu = site.data.newsite_menus[menu_id] %}
+        {% if menu_id == 'lunch' %}{% assign menu = menu[group] %}{% endif %}
+        {% assign file_label = file_labels[forloop.index0] %}
+        {% assign source_file = venue.menus | where: 'name', file_label | first %}
+        {% include newsite-menu.html menu=menu menu_id=menu_id group=group source_file=source_file %}
+      {% endfor %}
+    </div>
     {% assign lunchbox = venue.menus | where: 'name', 'Lunchbox Menu' | first %}
     <p class="extra-menu"><a href="{{ lunchbox.file | prepend: '/' | relative_url }}">Lunchbox menu (image)</a></p>
   </section>
@@ -93,16 +106,4 @@ layout: newsite
   </section>
 </main>
 
-<script>
-  function openLinkedMenu(hash) {
-    const target = document.getElementById(hash.slice(1));
-    const menu = target?.closest('.service-menu');
-    if (menu) menu.open = true;
-  }
-
-  document.querySelectorAll('a[href^="#menu-"]').forEach(link => {
-    link.addEventListener('click', () => openLinkedMenu(link.hash));
-  });
-  window.addEventListener('hashchange', () => openLinkedMenu(location.hash));
-  openLinkedMenu(location.hash);
-</script>
+<script src="{{ '/assets/newsite/menu-browser.js' | relative_url }}" defer></script>
