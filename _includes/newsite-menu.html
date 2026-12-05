@@ -6,6 +6,13 @@
     {% if include.source_file %}
       <a class="print-menu" href="{{ include.source_file.file | prepend: '/' | relative_url }}"{% if include.menu_id == 'christmas' %} target="_blank" rel="noopener"{% endif %} aria-label="{{ menu.title }} menu PDF{% if include.menu_id == 'christmas' %} (opens in a new tab){% endif %}">Menu PDF</a>
     {% endif %}
+    {% if include.menu_id == 'takeaway' and include.venue.collection_url %}
+      <p class="menu-note">Collection only. Choose your collection time when you order online.</p>
+      <div class="actions takeaway-order">
+        <a class="button primary" href="{{ include.venue.collection_url }}">Order online for collection</a>
+        <a href="tel:{{ include.venue.phone_link }}">Call to order</a>
+      </div>
+    {% endif %}
     {% if menu.note %}<p class="menu-description">{{ menu.note }}</p>{% endif %}
     {% if menu.options %}
     <dl class="price-options" aria-label="Menu prices">
@@ -29,6 +36,7 @@
         <h3 id="{{ include.menu_id }}-{{ section_id }}-title" tabindex="-1">{{ section.title }}</h3>
         {% if include.menu_id == 'takeaway' and section_id == 'lunchboxes' %}
           <p class="menu-note">Takeaway meals for one, {{ section.hours }}. Prices shown are for collection.</p>
+          {% if include.delivery or include.venue.collection_url == nil %}
           <div class="actions lunchbox-order">
             {% if include.delivery %}
               <a class="button primary" href="{{ include.delivery.url }}">Order delivery on Just Eat</a>
@@ -37,6 +45,7 @@
               <a class="button primary" href="tel:{{ include.venue.phone_link }}">Call to order for collection</a>
             {% endif %}
           </div>
+          {% endif %}
         {% endif %}
         {% if section.note %}<p class="menu-note">{{ section.note }}</p>{% endif %}
         {% if section.options %}

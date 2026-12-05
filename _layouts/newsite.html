@@ -24,6 +24,7 @@
   {% assign mobile_hero = restaurant.hero.mobile | default: mobile_hero %}
   {% assign delivery = restaurant.delivery_links | where: 'name', 'Just Eat' | first %}
   {% assign collection = 'tel:' | append: restaurant.phone_link %}
+  {% assign collection = restaurant.collection_url | default: collection %}
   {% assign order_href = delivery.url | default: collection %}
   {% if location_page %}
     {% assign menu_href = '#menus' %}

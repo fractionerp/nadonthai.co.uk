@@ -27,6 +27,8 @@ layout: newsite
         <a class="button primary" href="#book">Book a table</a>
         {% if delivery %}
           <a class="button secondary" href="{{ delivery.url }}">Order on Just Eat</a>
+        {% elsif venue.collection_url %}
+          <a class="button secondary" href="{{ venue.collection_url }}">Order online for collection</a>
         {% else %}
           <a class="button secondary" href="tel:{{ venue.phone_link }}">Call to order for collection</a>
         {% endif %}
@@ -140,6 +142,9 @@ layout: newsite
           <p><a href="#menu-takeaway">View the takeaway menu</a></p>
           {% if delivery %}
             <p><a href="{{ delivery.url }}">Order on Just Eat <span class="link-arrow" aria-hidden="true"></span></a></p>
+          {% elsif venue.collection_url %}
+            <p><a href="{{ venue.collection_url }}">Order online for collection <span class="link-arrow" aria-hidden="true"></span></a></p>
+            <p>Choose your collection time when you order online, or call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a>.</p>
           {% else %}
             <p>Collection only. Call <a href="tel:{{ venue.phone_link }}">{{ venue.phone }}</a> to order.</p>
           {% endif %}

@@ -40,6 +40,9 @@ for (const photo of ['pad-thai.webp', 'red-curry.webp', 'weeping-tiger.webp']) {
 const menus = {};
 const reviews = { newcastle: '4.6 from 560', durham: '4.5 from 621', morpeth: '4.7 from 357' };
 const cards = [...home.matchAll(/<article class="restaurant-card">([\s\S]*?)<\/article>/g)];
+const collectionOrder = /href="https:\/\/nadon-thai\.square\.site\/"/;
+const orderPicker = home.match(/<dialog id="order-picker"[\s\S]*?<\/dialog>/)?.[0];
+assert.match(orderPicker, /href="https:\/\/nadon-thai\.square\.site\/">\s*<strong>Morpeth<\/strong><span>Order online for collection/);
 
 for (const [index, location] of ['newcastle', 'durham', 'morpeth'].entries()) {
   assert.match(home, new RegExp('/nadon-thai-' + location + '/#menus'));
@@ -62,12 +65,14 @@ for (const [index, location] of ['newcastle', 'durham', 'morpeth'].entries()) {
   }
   assert.doesNotMatch(page, /\/book-a-table-(morpeth|newcastle|durham)\//);
   if (location === 'morpeth') {
-    assert.match(page, /href="tel:01670641431">Order<\/a>/);
+    assert.match(page, /href="https:\/\/nadon-thai\.square\.site\/">Order<\/a>/);
+    assert.match(page, /href="https:\/\/nadon-thai\.square\.site\/">Order online for collection/);
     assert.match(page, /<form action="https:\/\/formspree.io\//);
-    assert.match(page, /href="tel:01670641431">Call to order for collection/);
-    assert.match(cards[index][1], /class="button secondary card-order" href="tel:01670641431"/);
+    assert.match(cards[index][1], collectionOrder);
+    assert.match(cards[index][1], /href="tel:01670641431"/);
     assert.doesNotMatch(page, /class="visit-delivery"/);
   } else {
+    assert.doesNotMatch(page, collectionOrder);
     assert.match(page, /href="https:\/\/www\.just-eat\.co\.uk\/rest[^"]+">Order<\/a>/);
     assert.match(page, /<iframe class="booking-frame" src="https:\/\/[^"]+\.resos\.com\/widget\/booking\?lang=en&amp;consent_analytics=false&amp;consent_ads=false"/);
     assert.match(page, /href="https:\/\/www.just-eat.co.uk\/[^"]+">Order on Just Eat/);
@@ -95,8 +100,10 @@ for (const [index, location] of ['newcastle', 'durham', 'morpeth'].entries()) {
   assert.match(lunchboxes, /Pad Thai with vegetables and tofu<\/h4><span>£8\.50/);
   assert.match(lunchboxes, /Chicken Pad Thai<\/h4><span>£9\.50/);
   if (location === 'morpeth') {
-    assert.match(lunchboxes, /href="tel:01670641431">Call to order for collection/);
-    assert.doesNotMatch(lunchboxes, /just-eat/);
+    assert.match(menus[location].takeaway, collectionOrder);
+    assert.match(menus[location].takeaway, /Choose your collection time/);
+    assert.match(menus[location].takeaway, /href="tel:01670641431">Call to order/);
+    assert.doesNotMatch(menus[location].takeaway, /just-eat/);
   } else {
     assert.match(lunchboxes, /href="https:\/\/www\.just-eat\.co\.uk\/[^"]+">Order delivery on Just Eat/);
     assert.match(lunchboxes, /href="tel:\d+">Call to collect/);
@@ -160,4 +167,5 @@ for (const [source, destination] of [
 }
 assert.match(read('llms.txt'), /Collection prices from £8\.50/i);
 assert.match(read('llms.txt'), /12A Newgate Street, Morpeth, NE61 1BA/);
+assert.match(read('llms.txt'), /Order takeaway online for collection\]\(https:\/\/nadon-thai\.square\.site\/\)/);
 console.log('Menus, redesigned public pages, canonical URLs, aliases and llms.txt passed.');

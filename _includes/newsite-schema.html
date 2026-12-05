@@ -10,6 +10,7 @@
   {% assign festive_end = festive_hours | last %}
   {% assign today = site.time | date: '%Y-%m-%d' %}
   {% assign delivery = location.delivery_links | where: 'name', 'Just Eat' | first %}
+  {% assign order_url = delivery.url | default: location.collection_url %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,7 +66,7 @@
   "sameAs": {{ location.same_as | jsonify }},
   "potentialAction": [
     { "@type": "ReserveAction", "target": { "@type": "EntryPoint", "urlTemplate": {{ location_url | append: '#book' | jsonify }} } }
-    {% if delivery %}, { "@type": "OrderAction", "target": { "@type": "EntryPoint", "urlTemplate": {{ delivery.url | jsonify }} } }{% endif %}
+    {% if order_url %}, { "@type": "OrderAction", "target": { "@type": "EntryPoint", "urlTemplate": {{ order_url | jsonify }} } }{% endif %}
   ],
   "parentOrganization": { "@id": {{ homepage_url | append: '#organization' | jsonify }} }
 }

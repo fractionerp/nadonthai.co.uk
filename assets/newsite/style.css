@@ -363,7 +363,7 @@ address { font-style: normal; }
   margin-left: var(--space-4);
 }
 .is-enhanced .service-body:has(> #takeaway-lunchboxes:not([hidden])) > .print-menu { display: none; }
-.lunchbox-order { margin-block: var(--space-3) var(--space-6); }
+.lunchbox-order, .takeaway-order { margin-block: var(--space-3) var(--space-6); }
 .menu-description, .menu-note { max-width: 46rem; margin-top: var(--space-3); }
 .menu-note, .price-label, .dish-note { color: var(--muted); font-size: var(--text-control); }
 .section-nav { margin-top: var(--space-4); }

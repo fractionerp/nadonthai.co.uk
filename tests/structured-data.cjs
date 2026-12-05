@@ -71,9 +71,10 @@ for (const filename of files(root)) {
   }
   const reservation = restaurant.potentialAction.find(action => action['@type'] === 'ReserveAction');
   assert.equal(reservation.target.urlTemplate, url + '#book');
-  const order = restaurant.potentialAction.filter(action => action['@type'] === 'OrderAction');
-  assert.equal(order.length, site === 'morpeth' ? 0 : 1);
-  if (order.length) assert.match(order[0].target.urlTemplate, new RegExp('^https://www\\.just-eat\\.co\\.uk/.*' + site));
+  const orders = restaurant.potentialAction.filter(action => action['@type'] === 'OrderAction');
+  assert.equal(orders.length, 1);
+  if (site === 'morpeth') assert.equal(orders[0].target.urlTemplate, 'https://nadon-thai.square.site/');
+  else assert.match(orders[0].target.urlTemplate, new RegExp('^https://www\\.just-eat\\.co\\.uk/.*' + site));
   assert(restaurant.sameAs.some(profile => profile.includes('tripadvisor.co.uk')));
   assert.equal(typed(filename, 'BreadcrumbList').length, 1);
   for (const asset of [restaurant.image, restaurant.logo]) {

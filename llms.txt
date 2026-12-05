@@ -44,6 +44,8 @@ All times are local UK time (Europe/London). Each restaurant serves lunch daily 
 - [Order on {{ provider.name }}]({{ provider.url }}): Another delivery option for this restaurant.
 {% endunless -%}
 {% endfor -%}
+{% elsif location.collection_url -%}
+- [Order takeaway online for collection]({{ location.collection_url }}): Choose your collection time when ordering. Phone orders are also available on {{ location.phone }}.
 {% else -%}
 - Takeaway is collection only. Call {{ location.phone }} to order.
 {% endif -%}

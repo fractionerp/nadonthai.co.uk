@@ -31,6 +31,8 @@
         <li>
           {% if delivery %}
             <a href="{{ delivery.url }}"><strong>{{ venue.name }}</strong><span>Order on Just Eat <span class="link-arrow" aria-hidden="true"></span></span></a>
+          {% elsif venue.collection_url %}
+            <a href="{{ venue.collection_url }}"><strong>{{ venue.name }}</strong><span>Order online for collection <span class="link-arrow" aria-hidden="true"></span></span></a>
           {% else %}
             <a href="tel:{{ venue.phone_link }}"><strong>{{ venue.name }}</strong><span>Call to order for collection</span></a>
           {% endif %}
