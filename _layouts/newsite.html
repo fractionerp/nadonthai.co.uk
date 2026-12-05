@@ -3,6 +3,8 @@
 {% assign restaurant = site.data.locations | where: 'id', page.location_id | first %}
 {% assign venues = site.data.locations | sort: 'preview_order' %}
 {% assign social_image = page.image %}
+{% assign menu_href = '/newsite/#restaurants' | relative_url %}
+{% if restaurant %}{% assign menu_href = '#menus' %}{% endif %}
 {% if restaurant %}{% assign social_image = '/assets/img/large/' | append: restaurant.image_file %}{% endif %}
 <head>
   <meta charset="utf-8">
@@ -38,7 +40,7 @@
         <img src="{{ '/assets/img/nadonlogo.png' | relative_url }}" width="215" height="100" alt="Nadon Thai home">
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
-        {% include newsite-nav-links.html %}
+        {% include newsite-nav-links.html menu_href=menu_href restaurant=restaurant %}
       </nav>
       <div class="header-actions">
         {% if restaurant %}
@@ -47,11 +49,7 @@
           <a class="button primary" href="#restaurants" data-picker="book-picker" aria-haspopup="dialog">Book</a>
         {% endif %}
         <a class="button secondary" href="{{ '/newsite/#restaurants' | relative_url }}" data-picker="order-picker" aria-haspopup="dialog">Order</a>
-        {% if restaurant %}
-          <a class="button header-menu" href="#menus">Menu</a>
-        {% else %}
-          <a class="button header-menu" href="#restaurants" data-picker="menus-picker" aria-haspopup="dialog">Menu</a>
-        {% endif %}
+        <a class="button header-menu" href="{{ menu_href }}"{% unless restaurant %} data-picker="menus-picker" aria-haspopup="dialog"{% endunless %}>Menu</a>
         <details class="mobile-nav">
           <summary aria-label="Site navigation"><span aria-hidden="true"></span></summary>
           <nav aria-label="Main navigation">
