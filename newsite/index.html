@@ -65,7 +65,7 @@ sitemap: false
             <div class="actions">
               <a class="button primary" href="{{ venue_url | append: '#book' | relative_url }}">Book a table<span class="sr-only"> in {{ venue.name }}</span></a>
               {% if delivery %}
-                <a class="button secondary" href="{{ delivery.url }}">Order<span class="sr-only"> from {{ venue.name }} on Just Eat</span></a>
+                <a class="button secondary" href="{{ delivery.url }}">Order on Just Eat<span class="sr-only"> from {{ venue.name }}</span></a>
               {% else %}
                 <a class="button secondary" href="tel:{{ venue.phone_link }}">Call to order<span class="sr-only"> for collection in {{ venue.name }}</span></a>
               {% endif %}
