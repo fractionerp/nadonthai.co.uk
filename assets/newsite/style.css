@@ -16,7 +16,7 @@
   --line: #cbbda7;
   --sans: "Source Sans 3", Arial, sans-serif;
   --heading-font: var(--sans);
-  --heading-weight: 700;
+  --heading-weight: 600;
   --space-1: .25rem;
   --space-2: .5rem;
   --space-3: .75rem;
@@ -31,17 +31,17 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.5 var(--sans); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 var(--sans); }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 h1, h2, h3, h4, h5, p, dl { margin: 0; }
-h1, h2, h3, h4 { font: var(--heading-weight) 1em/1.04 var(--heading-font); }
-h1 { font-size: clamp(2.375rem, 4.9vw, 5rem); letter-spacing: -.035em; }
-h2 { font-size: clamp(1.95rem, 3.65vw, 3.375rem); letter-spacing: -.025em; }
-h3 { font-size: clamp(1.45rem, 2.35vw, 2rem); }
-h4 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); }
+h1, h2, h3, h4 { font: var(--heading-weight) 1em/1.16 var(--heading-font); }
+h1 { font-size: clamp(2.125rem, 3.8vw, 3.5rem); letter-spacing: -.03em; }
+h2 { font-size: clamp(1.625rem, 2.85vw, 2.625rem); letter-spacing: -.02em; }
+h3 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); }
+h4 { font-size: clamp(1.125rem, 1.6vw, 1.5rem); }
 h5 { font-size: 1.0625rem; line-height: 1.24; font-weight: 700; }
 address { font-style: normal; }
 
@@ -71,11 +71,10 @@ address { font-style: normal; }
 .site-header, .site-footer { background: var(--ink); color: var(--paper); }
 .site-header { position: relative; z-index: 1; }
 .site-header { border-bottom: 1px solid #4b3f31; }
-.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
-.header-inner { min-height: 88px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: 88px; }
 .wordmark { flex: 0 0 auto; }
 .wordmark img { width: 120px; height: auto; }
-.site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
 .site-header nav a, .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; text-decoration: none; }
 .site-header nav a:hover, .site-footer nav a:hover { color: var(--gold); text-decoration: underline; }
 .header-actions { display: flex; gap: var(--space-2); }
@@ -84,7 +83,25 @@ address { font-style: normal; }
 .header-menu { display: none; border-color: transparent; }
 .header-menu:hover { text-decoration: underline; }
 .mobile-nav { display: none; }
-.footer-inner { padding-block: var(--space-8); }
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-6);
+}
+.footer-group { display: grid; justify-items: start; }
+.footer-group h2 { margin-bottom: var(--space-1); color: var(--gold); font-size: 1rem; letter-spacing: normal; }
+.footer-group a { line-height: 1.25; padding-block: var(--space-1); }
+.footer-utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  padding-block: var(--space-2);
+  border-top: 1px solid #6b5b48;
+}
+.footer-utility .analytics-settings { min-height: 44px; padding-inline: 0; font-size: 1rem; }
 .site-footer .wordmark img { width: 104px; }
 
 .hero { display: grid; grid-template-columns: 1fr 1fr; background: #efe4d1; }
@@ -124,7 +141,7 @@ address { font-style: normal; }
 .google-review-link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; margin-top: var(--space-3); font-size: 1rem; }
 .google-review-link span { color: var(--bronze); }
 .signatures { padding-block: clamp(var(--space-8), 5vw, var(--space-16)); }
-.signatures h2 { font-size: clamp(1.7rem, 2.85vw, 2.625rem); }
+.signatures h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
 .signature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -138,17 +155,17 @@ address { font-style: normal; }
 .signature-placeholder { background: linear-gradient(145deg, #ede1ce, #ded0b8); }
 .signature-copy { display: flex; flex-direction: column; padding: var(--space-3) 0; }
 .signature-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
-.signature-heading h3 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+.signature-heading h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
 .signature-heading span { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .signature-copy p { margin-block: var(--space-2); font-size: 1rem; }
 .signature-copy .signature-detail { margin-top: 0; color: var(--muted); font-size: .9375rem; }
 .festive-banner { background: var(--leaf); color: var(--paper); }
 .festive-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-8); padding-block: var(--space-6); }
-.festive-inner h2 { font-size: clamp(1.5rem, 2.55vw, 2rem); }
+.festive-inner h2 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
 .festive-menu-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-4); color: var(--bronze); font-size: 1rem; }
 .location-hero .hero-copy { padding-block: clamp(var(--space-8), 5vw, var(--space-16)); }
-.location-hero h1 { max-width: 19ch; font-size: clamp(1.95rem, 3.3vw, 3.125rem); line-height: 1.06; }
+.location-hero h1 { max-width: 19ch; font-size: clamp(1.75rem, 2.8vw, 2.625rem); }
 .location-hero .actions { margin-top: var(--space-3); }
 .location-hero .hero-menu-link { margin: 0; }
 
@@ -166,7 +183,7 @@ address { font-style: normal; }
   border-left: 3px solid var(--bronze);
   background: #efe4d1;
 }
-.lunchbox-promo h3 { font-size: 1.375rem; }
+.lunchbox-promo h3 { font-size: 1.25rem; }
 .lunchbox-promo p { margin-top: var(--space-1); font-size: 1rem; }
 .restaurant-card { border: 1px solid var(--line); background: #fff8ed; }
 .restaurant-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -218,7 +235,7 @@ address { font-style: normal; }
 }
 .location-picker::backdrop { background: #211c18b3; }
 .picker-heading, .location-picker li a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.picker-heading h2 { font-size: clamp(1.55rem, 3.65vw, 2rem); }
+.picker-heading h2 { font-size: clamp(1.375rem, 2.85vw, 1.75rem); }
 .picker-close {
   flex: 0 0 44px;
   width: 44px;
@@ -237,7 +254,7 @@ address { font-style: normal; }
 .booking-section { padding-block: var(--space-8); background: #efe4d1; scroll-margin-top: var(--space-3); }
 .booking-inner { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: var(--space-6) var(--space-12); }
 .booking-inner p { margin-top: var(--space-2); }
-.booking-inner h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); }
+.booking-inner h2 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
 .booking-frame { display: block; width: 100%; height: 40.625rem; border: 1px solid var(--line); background: #fff8ed; }
 .booking-request .form-control {
   display: block;
@@ -328,7 +345,7 @@ address { font-style: normal; }
 .service-menu summary::after { content: "+"; font-size: 1.5rem; color: var(--bronze); }
 .service-menu[open] summary::after { content: "−"; }
 .service-menu[open] summary { border-bottom: 1px solid var(--line); }
-.service-name { font: var(--heading-weight) 1.625rem/1.1 var(--heading-font); }
+.service-name { font: var(--heading-weight) 1.375rem/1.16 var(--heading-font); }
 .is-enhanced .service-menu { border: 0; background: transparent; }
 .is-enhanced .service-menu summary { display: none; }
 .service-body { padding: var(--space-6); }
@@ -386,12 +403,10 @@ address { font-style: normal; }
 
 @media (min-width: 900px) {
   :root { --wrap: 72rem; }
-  body { font-size: 1.0625rem; }
   .header-inner { min-height: 80px; }
   .section:not(.menu-section, .signatures) { padding-block: clamp(var(--space-12), 5vw, 5.25rem); }
   .home-hero { min-height: clamp(26.5rem, 60svh, 38rem); }
   .home-hero .hero-copy { padding-block: clamp(2.5rem, 4vw, var(--space-16)); }
-  .home-hero h1 { font-size: clamp(2.375rem, 4.5vw, 4.5rem); }
   .home-hero .lead { margin-top: var(--space-4); font-size: clamp(1.0625rem, 1.4vw, 1.2rem); }
   .home-hero .actions { margin-top: var(--space-6); }
   .festive-inner { padding-block: var(--space-4); }
@@ -403,7 +418,6 @@ address { font-style: normal; }
 @media (max-width: 880px) {
   .restaurant-grid { gap: var(--space-3); }
   .card-copy { padding: var(--space-4); }
-  .footer-inner { flex-wrap: wrap; }
 }
 
 @media (max-width: 640px) {
@@ -469,8 +483,9 @@ address { font-style: normal; }
   .signature-card { scroll-snap-align: start; }
   .restaurant-grid { gap: var(--space-6); }
   .card-copy address a { display: inline-flex; align-items: center; min-height: 44px; }
-  .footer-inner { display: grid; gap: var(--space-2); }
-  .site-footer nav { gap: var(--space-4); }
+  .footer-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+  .footer-inner .wordmark { grid-column: 1 / -1; justify-self: start; }
+  .footer-utility { column-gap: var(--space-3); }
   .visit-grid { gap: var(--space-4); }
   .visit-inner { column-gap: var(--space-4); }
   .service-menu summary, .service-body { padding-inline: var(--space-4); }
@@ -516,12 +531,14 @@ address { font-style: normal; }
 .visit-address strong { color: inherit; }
 
 .content-page { min-height: 48vh; }
-.content-page h1, .booking-inner h1 { font-size: clamp(2rem, 4.5vw, 3.375rem); }
+.content-page h1, .booking-inner h1 { font-size: clamp(1.75rem, 2.85vw, 2.5rem); }
 .content-page > p, .content-page > ul, .content-page .privacy-content { max-width: 75ch; }
 .content-page > :not(:first-child) { margin-top: var(--space-4); }
 .content-page > h2 { margin-top: var(--space-8); }
 .content-page .restaurant-grid h2 { margin-bottom: var(--space-2); }
 .content-page .restaurant-grid address { margin-bottom: var(--space-4); }
+.sustainability-copy { line-height: 1.8; }
+.sustainability-copy h2 { margin-top: var(--space-8); color: var(--bronze); font-size: clamp(1.25rem, 1.7vw, 1.5rem); }
 
 .photo-gallery {
   display: grid;

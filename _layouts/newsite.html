@@ -103,25 +103,30 @@
       <a href="{{ '/' | relative_url }}" class="wordmark">
         <img src="{{ '/assets/img/nadonlogo.png' | relative_url }}" width="215" height="100" alt="Nadon Thai home">
       </a>
-      <nav aria-label="Restaurant locations">
+      <nav class="footer-group" aria-labelledby="footer-locations">
+        <h2 id="footer-locations">Locations</h2>
         {% for venue in venues %}
           <a href="{{ '/' | append: venue.slug | append: '/' | relative_url }}">{{ venue.name }}</a>
         {% endfor %}
       </nav>
-      <nav aria-label="More from Nadon Thai">
+      <nav class="footer-group" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
         <a href="{{ '/gift-vouchers/' | relative_url }}">Gift vouchers</a>
         <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
         <a href="{{ '/special-offers/' | relative_url }}">Special offers</a>
-        <a href="{{ site.social.instagram }}">Instagram</a>
-        <a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a>
-        {% if site.google_analytics %}<button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button>{% endif %}
       </nav>
-      <nav aria-label="About Nadon Thai">
+      <nav class="footer-group" aria-labelledby="footer-about">
+        <h2 id="footer-about">About</h2>
         <a href="{{ '/join-our-team/' | relative_url }}">Join our team</a>
         <a href="{{ '/sustainability/' | relative_url }}">Sustainability</a>
         <a href="{{ '/charity/' | relative_url }}">Charities and donations</a>
       </nav>
     </div>
+    <nav class="wrap footer-utility" aria-label="Social and privacy">
+      <a href="{{ site.social.instagram }}">Instagram</a>
+      <a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a>
+      {% if site.google_analytics %}<button type="button" class="analytics-settings" data-analytics-settings hidden>Analytics settings</button>{% endif %}
+    </nav>
   </footer>
   {% if site.google_analytics %}{% include analytics-consent.html %}{% endif %}
   {% if page.has_special_offers_form %}{% include special-offers-scripts.html %}{% endif %}
