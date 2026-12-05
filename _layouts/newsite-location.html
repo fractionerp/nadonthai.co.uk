@@ -101,11 +101,9 @@ layout: newsite
         {% if menu_id == 'lunch' %}{% assign menu = menu[group] %}{% endif %}
         {% assign file_label = file_labels[forloop.index0] %}
         {% assign source_file = venue.menus | where: 'name', file_label | first %}
-        {% include newsite-menu.html menu=menu menu_id=menu_id group=group source_file=source_file %}
+        {% include newsite-menu.html menu=menu menu_id=menu_id group=group source_file=source_file venue=venue delivery=delivery %}
       {% endfor %}
     </div>
-    {% assign lunchbox = venue.menus | where: 'name', 'Lunchbox Menu' | first %}
-    <p class="extra-menu"><a href="{{ lunchbox.file | prepend: '/' | relative_url }}">Lunchbox menu (image)</a></p>
   </section>
 
   <section class="visit-section" id="visit" aria-labelledby="visit-title">

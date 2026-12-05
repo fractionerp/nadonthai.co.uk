@@ -156,6 +156,19 @@ address { font-style: normal; }
 .section-intro { max-width: 43rem; margin-bottom: var(--space-8); }
 .section-intro p { margin-top: var(--space-3); color: var(--muted); }
 .restaurant-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.lunchbox-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border-left: 3px solid var(--bronze);
+  background: #efe4d1;
+}
+.lunchbox-promo h3 { font-size: 1.5rem; }
+.lunchbox-promo p { margin-top: var(--space-1); font-size: 1rem; }
 .restaurant-card { border: 1px solid var(--line); background: #fff8ed; }
 .restaurant-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .card-copy { padding: var(--space-6); }
@@ -321,7 +334,7 @@ address { font-style: normal; }
 .is-enhanced .service-menu summary { display: none; }
 .service-body { padding: var(--space-6); }
 .is-enhanced .service-body { padding: 0; }
-.print-menu, .extra-menu a { color: var(--bronze); font-size: .9375rem; font-weight: 600; }
+.print-menu { color: var(--bronze); font-size: .9375rem; font-weight: 600; }
 .is-enhanced .print-menu {
   float: right;
   display: inline-flex;
@@ -329,6 +342,8 @@ address { font-style: normal; }
   min-height: 44px;
   margin-left: var(--space-4);
 }
+.is-enhanced .service-body:has(> #takeaway-lunchboxes:not([hidden])) > .print-menu { display: none; }
+.lunchbox-order { margin-block: var(--space-3) var(--space-6); }
 .menu-description, .menu-note { max-width: 46rem; margin-top: var(--space-3); }
 .menu-note, .price-label, .dish-note { color: var(--muted); font-size: 1rem; }
 .section-nav { margin-top: var(--space-4); }
@@ -347,7 +362,6 @@ address { font-style: normal; }
 .dish-heading h4 { font: 700 1.125rem/1.24 var(--sans); }
 .dish-heading span { color: var(--ink); font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dish p { margin-top: var(--space-1); font-size: 1rem; }
-.extra-menu { margin-top: var(--space-4); }
 
 @media (max-width: 760px), (max-height: 420px) {
   .is-enhanced .menu-controls .menu-nav, .is-enhanced .menu-category-nav { display: none; }

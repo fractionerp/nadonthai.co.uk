@@ -1,8 +1,12 @@
 {% assign venues = site.data.locations | sort: 'preview_order' %}
 {% unless include.city_page %}
-  {% assign actions = 'book,menus' | split: ',' %}
+  {% assign actions = 'book,menus,takeaway-lunchboxes' | split: ',' %}
   {% for action in actions %}
-    {% if action == 'book' %}{% assign title = 'Book a table' %}{% else %}{% assign title = 'View menus' %}{% endif %}
+    {% case action %}
+      {% when 'book' %}{% assign title = 'Book a table' %}
+      {% when 'menus' %}{% assign title = 'View menus' %}
+      {% when 'takeaway-lunchboxes' %}{% assign title = 'View lunchboxes' %}
+    {% endcase %}
     <dialog id="{{ action }}-picker" class="location-picker" aria-labelledby="{{ action }}-picker-title">
       <div class="picker-heading">
         <h2 id="{{ action }}-picker-title">{{ title }}</h2>

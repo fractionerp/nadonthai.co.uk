@@ -27,6 +27,17 @@
       {% assign section_id = section.title | slugify %}
       <section class="dish-section" id="{{ include.menu_id }}-{{ section_id }}" aria-labelledby="{{ include.menu_id }}-{{ section_id }}-title">
         <h3 id="{{ include.menu_id }}-{{ section_id }}-title" tabindex="-1">{{ section.title }}</h3>
+        {% if include.menu_id == 'takeaway' and section_id == 'lunchboxes' %}
+          <p class="menu-note">Takeaway meals for one, {{ section.hours }}. Prices shown are for collection.</p>
+          <div class="actions lunchbox-order">
+            {% if include.delivery %}
+              <a class="button primary" href="{{ include.delivery.url }}">Order delivery on Just Eat</a>
+              <a href="tel:{{ include.venue.phone_link }}">Call to collect</a>
+            {% else %}
+              <a class="button primary" href="tel:{{ include.venue.phone_link }}">Call to order for collection</a>
+            {% endif %}
+          </div>
+        {% endif %}
         {% if section.note %}<p class="menu-note">{{ section.note }}</p>{% endif %}
         {% if section.options %}
           <p class="price-label">Options for dishes without a listed price</p>

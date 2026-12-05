@@ -917,6 +917,72 @@
         ]
       },
       {
+        "title": "Lunchboxes",
+        "hours": "12:00–14:30",
+        "items": [
+          {
+            "name": "Thai basil vegetables and tofu",
+            "description": "With jasmine rice and a fried egg.",
+            "price": "£8.50"
+          },
+          {
+            "name": "Pad Thai with vegetables and tofu",
+            "price": "£8.50"
+          },
+          {
+            "name": "Green curry with vegetables and tofu",
+            "description": "With jasmine rice.",
+            "price": "£8.50"
+          },
+          {
+            "name": "Red curry with vegetables and tofu",
+            "description": "With jasmine rice.",
+            "price": "£8.50"
+          },
+          {
+            "name": "Egg noodles with vegetables and tofu",
+            "price": "£8.50"
+          },
+          {
+            "name": "Chicken Pad Thai",
+            "price": "£9.50"
+          },
+          {
+            "name": "Pork Pad See Ew",
+            "price": "£9.50"
+          },
+          {
+            "name": "Egg noodles with moo daeng",
+            "description": "With honey-roast pork.",
+            "price": "£9.50"
+          },
+          {
+            "name": "Singapore noodles with moo daeng",
+            "description": "With honey-roast pork.",
+            "price": "£9.50"
+          },
+          {
+            "name": "Thai basil chicken",
+            "description": "With jasmine rice and a fried egg.",
+            "price": "£9.50"
+          },
+          {
+            "name": "Duck udon noodles",
+            "price": "£9.50"
+          },
+          {
+            "name": "Prawn green curry",
+            "description": "With jasmine rice.",
+            "price": "£9.50"
+          },
+          {
+            "name": "Beef red curry",
+            "description": "With jasmine rice.",
+            "price": "£9.50"
+          }
+        ]
+      },
+      {
         "title": "Salads",
         "items": [
           {

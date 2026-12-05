@@ -12,6 +12,8 @@ assert.match(home, /<link rel="preload" as="image" type="image\/webp"/);
 assert.match(home, /<meta property="og:image" content="[^"]+\/assets\/newsite\/home-hero\.webp"/);
 assert.match(home, /<dialog id="book-picker"/);
 assert.match(home, /<dialog id="menus-picker"/);
+assert.match(home, /<dialog id="takeaway-lunchboxes-picker"/);
+assert.match(home, /12:00–14:30\. Collection from £8\.50\./);
 for (const image of ['home-hero.webp', 'home-hero-mobile.webp']) {
   assert.ok(fs.statSync(path.join(root, 'assets/newsite', image)).size < 200_000);
 }
@@ -41,6 +43,7 @@ const menus = {};
 for (const location of ['newcastle', 'durham', 'morpeth']) {
   assert.match(home, new RegExp('/newsite/' + location + '/#menus'));
   assert.match(home, new RegExp('/newsite/' + location + '/#book'));
+  assert.match(home, new RegExp('/newsite/' + location + '/#takeaway-lunchboxes'));
   const page = read('newsite/' + location + '/index.html');
   assert.ok(page.includes(`/assets/newsite/menu-browser.js?v=${assetVersion}"`), 'Menu script uses the same asset version');
   assert.match(page, /<meta name="robots" content="noindex, follow">/);
@@ -67,13 +70,26 @@ for (const location of ['newcastle', 'durham', 'morpeth']) {
   );
   assert.deepEqual(Object.keys(menus[location]), ['evening', 'lunch', 'takeaway', 'happy-hour', 'childrens', 'dessert', 'christmas']);
   assert.match(menus[location].christmas, christmasPdf);
+  const lunchboxes = menus[location].takeaway.match(/<section class="dish-section" id="takeaway-lunchboxes"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(lunchboxes, 'Lunchboxes are listed under Takeaway');
+  assert.match(lunchboxes, /Pad Thai with vegetables and tofu<\/h4><span>£8\.50/);
+  assert.match(lunchboxes, /Chicken Pad Thai<\/h4><span>£9\.50/);
+  if (location === 'morpeth') {
+    assert.match(lunchboxes, /href="tel:01670641431">Call to order for collection/);
+    assert.doesNotMatch(lunchboxes, /just-eat/);
+  } else {
+    assert.match(lunchboxes, /href="https:\/\/www\.just-eat\.co\.uk\/[^"]+">Order delivery on Just Eat/);
+    assert.match(lunchboxes, /href="tel:\d+">Call to collect/);
+  }
 }
 const newcastle = read('newsite/newcastle/index.html');
 for (const id of signatureLinks) assert.ok(newcastle.includes(`id="${id}"`), 'Signature points to a real dish');
 
 for (const service of Object.keys(menus.newcastle)) {
-  const removePdf = markup => markup.replace(/<a class="print-menu"[^>]*>[^<]*<\/a>/, '');
-  assert.equal(removePdf(menus.newcastle[service]), removePdf(menus.durham[service]), service);
+  const removeLocalLinks = markup => markup
+    .replace(/<a class="print-menu"[^>]*>[^<]*<\/a>/, '')
+    .replace(/<div class="actions lunchbox-order">[\s\S]*?<\/div>/, '');
+  assert.equal(removeLocalLinks(menus.newcastle[service]), removeLocalLinks(menus.durham[service]), service);
   assert.match(menus.newcastle[service], /class="print-menu"/);
   assert.match(menus.morpeth[service], /class="print-menu"/);
 }
